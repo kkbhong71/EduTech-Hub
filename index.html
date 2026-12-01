@@ -150,6 +150,14 @@
         .admin-project__btn{width:26px;height:26px;border-radius:var(--radius-xs);border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:0.7rem;transition:var(--transition);display:flex;align-items:center;justify-content:center;}
         .admin-project__btn:hover{background:var(--stone-100);}
         .admin-project__btn--del:hover{background:var(--rose-100);border-color:#fecdd3;color:var(--rose-500);}
+        .remember{display:flex;align-items:center;justify-content:center;gap:0.4rem;margin-top:0.7rem;font-size:0.74rem;color:var(--stone-600);cursor:pointer;}
+        .remember input{width:16px;height:16px;accent-color:var(--emerald-700);}
+        .login-msg{margin-top:0.7rem;font-size:0.72rem;color:var(--rose-500);min-height:1em;}
+        .login-guide{margin:1.1rem auto 0;max-width:420px;text-align:left;background:var(--stone-50);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:0.7rem 0.9rem;font-size:0.68rem;color:var(--stone-500);line-height:1.6;}
+        .login-guide ol{padding-left:1.1rem;}
+        .token-card{display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;background:var(--emerald-50);border:1px solid var(--emerald-200);border-radius:var(--radius-sm);padding:0.6rem 0.8rem;font-size:0.74rem;color:var(--emerald-900);}
+        .token-card__info{flex:1;min-width:180px;}
+        .token-card__where{display:block;font-size:0.65rem;color:var(--stone-500);margin-top:0.1rem;}
         .help-text{font-size:0.67rem;color:var(--text-muted);margin-top:0.25rem;line-height:1.45;}
         .help-text a{color:var(--emerald-600);}
         /* Category add bar */
@@ -221,10 +229,50 @@ const CONFIG = {
     GITHUB_OWNER: 'kkbhong71',
     GITHUB_REPO: 'EduTech-Hub',
     FILE_PATH: 'projects.json',
-    ADMIN_PASSWORD: 'edu2026',
-    TOKEN_KEY: 'edutech_github_token',
-    AUTH_KEY: 'edutech_admin_auth'
+    // 관리자 비밀번호는 코드에 두지 않습니다. (공개 저장소라 누구나 볼 수 있기 때문)
+    // 대신 저장소 주인(GITHUB_OWNER)의 GitHub 토큰인지 GitHub에 직접 확인해서 관리자 패널을 엽니다.
+    TOKEN_KEY: 'edutech_github_token'
 };
+
+/* ── 토큰 보관함 ──
+ * '이 기기에서 기억하기' 체크 → localStorage (브라우저를 껐다 켜도 유지)
+ * 체크 해제 → sessionStorage (이 탭을 닫으면 자동 삭제, 학교 공용 PC용)
+ * 저장소가 막힌 브라우저에서도 동작하도록 메모리 변수를 예비로 둡니다. */
+let memToken = null;
+let ADMIN_LOGIN = null; // 확인된 GitHub 아이디 (이 페이지를 연 동안만 기억)
+const TokenStore = {
+    get() { try { return localStorage.getItem(CONFIG.TOKEN_KEY) || sessionStorage.getItem(CONFIG.TOKEN_KEY) || memToken; } catch (e) { return memToken; } },
+    remembered() { try { return !!localStorage.getItem(CONFIG.TOKEN_KEY); } catch (e) { return false; } },
+    set(v, remember) {
+        memToken = v;
+        try {
+            if (remember) { localStorage.setItem(CONFIG.TOKEN_KEY, v); sessionStorage.removeItem(CONFIG.TOKEN_KEY); }
+            else { sessionStorage.setItem(CONFIG.TOKEN_KEY, v); localStorage.removeItem(CONFIG.TOKEN_KEY); }
+        } catch (e) { /* 저장 못 해도 이 페이지에서는 memToken 으로 계속 사용 */ }
+    },
+    clear() { memToken = null; try { localStorage.removeItem(CONFIG.TOKEN_KEY); sessionStorage.removeItem(CONFIG.TOKEN_KEY); } catch (e) {} }
+};
+
+// 토큰 확인: GitHub에 '이 토큰의 주인이 누구인지' 물어서 저장소 주인일 때만 통과
+async function verifyToken(token) {
+    try {
+        const res = await fetch('https://api.github.com/user', { headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.v3+json' } });
+        if (res.status === 401) return { ok: false, msg: '토큰이 틀렸거나 만료·삭제되었어요. GitHub에서 새 토큰을 만들어 넣어 주세요.' };
+        if (!res.ok) return { ok: false, msg: 'GitHub 확인 중 문제가 생겼어요 (' + res.status + '). 잠시 후 다시 시도해 주세요.' };
+        const user = await res.json();
+        if (String(user.login).toLowerCase() !== CONFIG.GITHUB_OWNER.toLowerCase()) {
+            return { ok: false, msg: '"' + user.login + '" 계정의 토큰이에요. ' + CONFIG.GITHUB_OWNER + ' 계정의 토큰만 사용할 수 있어요.' };
+        }
+        // classic 토큰이면 권한(scope)도 확인 (fine-grained 토큰은 이 값이 없어서 저장할 때 확인)
+        const scopes = res.headers.get('X-OAuth-Scopes');
+        if (scopes !== null && !/(^|,\s*)(repo|public_repo)(\s*,|$)/.test(scopes)) {
+            return { ok: false, msg: '토큰에 저장소 쓰기 권한(repo)이 없어요. 토큰을 만들 때 repo 를 체크해 주세요.' };
+        }
+        return { ok: true, login: user.login };
+    } catch (e) {
+        return { ok: false, msg: '인터넷 연결을 확인해 주세요. (GitHub에 연결하지 못했어요)' };
+    }
+}
 
 const TAG_STYLES = {
     'Flask':{bg:'#fef2f2',color:'#dc2626'},'Render':{bg:'#fff7ed',color:'#ea580c'},
@@ -238,6 +286,7 @@ let SITE_DATA = null;
 let GITHUB_SHA = null;
 let editingProjectId = null;
 let editingCategoryId = null;
+let USING_FALLBACK = false; // true 면 예비 데이터 → GitHub 저장 금지
 
 const FALLBACK_DATA = {
     site:{title:"열정맨 에듀테크 허브",subtitle:"오성중학교 · 교육 행정 & 데이터 사이언스",footer:"© 2026 열정맨 · 오성중학교 에듀테크"},
@@ -285,6 +334,8 @@ async function loadData() {
         if (!r.ok) throw new Error;
         return await r.json();
     } catch (e) {
+        // projects.json 을 못 불러오면 예비 데이터로 화면만 보여 줌 (저장은 막음 → 실제 목록이 덮어써지지 않게)
+        USING_FALLBACK = true;
         return JSON.parse(JSON.stringify(FALLBACK_DATA));
     }
 }
@@ -361,28 +412,63 @@ function setupAdmin() {
     const trigger = document.getElementById('adminTrigger');
     const overlay = document.getElementById('adminOverlay');
     const close = document.getElementById('adminClose');
-    trigger.addEventListener('click', () => {
+    trigger.addEventListener('click', async () => {
         overlay.classList.add('open');
-        sessionStorage.getItem(CONFIG.AUTH_KEY) === 'true' ? renderAdminMain() : renderAdminLogin();
+        if (ADMIN_LOGIN) { renderAdminMain(); return; }
+        const saved = TokenStore.get();
+        if (!saved) { renderAdminLogin(); return; }
+        // 저장된 토큰이 있으면 아직 유효한지 확인하고 바로 들어감
+        document.getElementById('adminBody').innerHTML = '<div class="loading"><div class="loading__spinner"></div>저장된 토큰을 확인하는 중...</div>';
+        const r = await verifyToken(saved);
+        if (r.ok) { ADMIN_LOGIN = r.login; renderAdminMain(); }
+        else { TokenStore.clear(); renderAdminLogin(r.msg); }
     });
     close.addEventListener('click', () => overlay.classList.remove('open'));
     overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
 }
 
-function renderAdminLogin() {
-    document.getElementById('adminBody').innerHTML = '<div class="admin-login"><div class="admin-login__icon">🔐</div><div class="admin-login__title">관리자 인증</div><div class="admin-login__desc">비밀번호를 입력하세요</div><input type="password" class="admin-login__input" id="adminPw" placeholder="비밀번호" autofocus><br><button class="admin-login__btn" id="adminLoginBtn">로그인</button></div>';
-    const pw = document.getElementById('adminPw'), btn = document.getElementById('adminLoginBtn');
-    const doLogin = () => {
-        if (pw.value === CONFIG.ADMIN_PASSWORD) { sessionStorage.setItem(CONFIG.AUTH_KEY, 'true'); renderAdminMain(); }
-        else { pw.classList.add('error'); setTimeout(() => pw.classList.remove('error'), 500); pw.value = ''; }
+function renderAdminLogin(message) {
+    document.getElementById('adminBody').innerHTML =
+        '<div class="admin-login"><div class="admin-login__icon">🔐</div><div class="admin-login__title">관리자 인증</div>' +
+        '<div class="admin-login__desc">' + CONFIG.GITHUB_OWNER + ' 계정의 GitHub 토큰을 입력하세요</div>' +
+        '<input type="password" class="admin-login__input" id="adminToken" placeholder="github_pat_... 또는 ghp_..." autocomplete="off">' +
+        '<label class="remember"><input type="checkbox" id="rememberToken" checked> 이 기기에서 기억하기 <span style="color:var(--text-muted)">(학교 공용 PC는 해제)</span></label>' +
+        '<br><button class="admin-login__btn" id="adminLoginBtn">확인하고 들어가기</button>' +
+        '<div class="login-msg" id="loginMsg"></div>' +
+        '<div class="login-guide"><strong>토큰 만들기 (권장: fine-grained)</strong><ol>' +
+        '<li>GitHub → Settings → Developer settings → Personal access tokens → <strong>Fine-grained tokens</strong> → Generate new token</li>' +
+        '<li>Repository access: <strong>Only select repositories → ' + CONFIG.GITHUB_REPO + '</strong></li>' +
+        '<li>Permissions → Repository permissions → <strong>Contents: Read and write</strong></li>' +
+        '<li>Expiration(만료일)은 90일 정도로 정하고, 만료되면 새로 만들어 넣으세요</li></ol></div></div>';
+    const input = document.getElementById('adminToken'), btn = document.getElementById('adminLoginBtn'), msg = document.getElementById('loginMsg');
+    if (message) msg.textContent = message;
+    input.focus();
+    const doLogin = async () => {
+        const token = input.value.trim();
+        if (!token) { msg.textContent = '토큰을 입력해 주세요.'; input.classList.add('error'); setTimeout(() => input.classList.remove('error'), 500); return; }
+        btn.disabled = true; btn.textContent = '⏳ 확인 중...'; msg.textContent = '';
+        const r = await verifyToken(token);
+        btn.disabled = false; btn.textContent = '확인하고 들어가기';
+        if (!r.ok) { msg.textContent = r.msg; input.classList.add('error'); setTimeout(() => input.classList.remove('error'), 500); return; }
+        TokenStore.set(token, document.getElementById('rememberToken').checked);
+        ADMIN_LOGIN = r.login;
+        showToast(r.login + ' 계정으로 확인되었어요', 'success');
+        renderAdminMain();
     };
     btn.addEventListener('click', doLogin);
-    pw.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+}
+
+function adminLogout() {
+    // 토큰을 이 기기에서 완전히 지우고 패널을 닫음
+    TokenStore.clear();
+    ADMIN_LOGIN = null;
+    document.getElementById('adminOverlay').classList.remove('open');
+    showToast('로그아웃했어요. 이 기기에 저장된 토큰도 지웠어요.', 'info');
 }
 
 function renderAdminMain() {
-    const token = localStorage.getItem(CONFIG.TOKEN_KEY);
-    const hasToken = !!token;
+    const remembered = TokenStore.remembered();
     const projects = SITE_DATA.projects;
     const categories = SITE_DATA.categories;
 
@@ -397,7 +483,7 @@ function renderAdminMain() {
 
     document.getElementById('adminBody').innerHTML =
         // Token section
-        '<div class="admin-section"><div class="admin-section__title">🔑 GitHub 토큰</div><div class="token-bar"><input type="password" id="tokenInput" placeholder="ghp_xxxx..." value="' + (token || '') + '"><button id="tokenSaveBtn">' + (hasToken ? '변경' : '저장') + '</button></div><div class="token-status ' + (hasToken ? 'ok' : 'none') + '" id="tokenStatus">' + (hasToken ? '✅ 토큰 설정 완료' : '⚠️ GitHub Token이 필요합니다') + '</div><p class="help-text">GitHub → Settings → Developer settings → Personal access tokens (classic) → <strong>repo</strong> 권한</p></div>' +
+        '<div class="admin-section"><div class="admin-section__title">🔑 GitHub 토큰</div><div class="token-card"><div class="token-card__info">✅ <strong>' + ADMIN_LOGIN + '</strong> 계정 토큰으로 연결됨<span class="token-card__where">' + (remembered ? '이 기기에 기억됨 · 다음에도 바로 들어와요' : '이 탭에서만 사용 · 탭을 닫으면 자동으로 지워져요') + '</span></div><button class="btn btn--secondary" id="tokenChangeBtn">토큰 바꾸기</button></div><p class="help-text">토큰이 만료되면 저장할 때 알려 드려요. 학교 공용 PC에서는 사용 후 아래 [로그아웃]을 눌러 주세요.</p></div>' +
 
         // Category management section (NEW!)
         '<div class="admin-section"><div class="admin-section__title">📂 카테고리 관리 (' + categories.length + '개)</div><div id="catList">' + catListHTML + '</div><div class="admin-section__title" id="catFormTitle" style="margin-top:0.7rem;font-size:0.72rem;">➕ 새 카테고리 추가</div><div class="cat-add-bar"><input type="text" class="cat-icon-input" id="newCatIcon" placeholder="🆕" maxlength="2"><input type="text" id="newCatLabel" placeholder="카테고리 이름"><button id="addCatBtn">추가</button><button id="cancelCatBtn" class="btn btn--secondary" style="display:none;padding:0.4rem 0.6rem;font-size:0.72rem;">취소</button></div><p class="help-text">아이콘은 이모지를 사용하세요 (예: 🔧 💡 🎮 📐 🌐)</p></div>' +
@@ -409,15 +495,15 @@ function renderAdminMain() {
         '<div class="admin-section"><div class="admin-section__title">📋 프로젝트 목록 (' + projects.length + '개)</div><div id="adminProjectList">' + projects.map(p => adminProjectHTML(p)).join('') + '</div></div>' +
 
         // Logout
-        '<div style="text-align:center;padding-top:0.4rem;"><button class="btn btn--secondary" id="adminLogout">🚪 로그아웃</button></div>';
+        '<div style="text-align:center;padding-top:0.4rem;"><button class="btn btn--secondary" id="adminLogout">🚪 로그아웃 (이 기기에서 토큰 지우기)</button></div>';
 
     // Event bindings
-    document.getElementById('tokenSaveBtn').addEventListener('click', saveToken);
+    document.getElementById('tokenChangeBtn').addEventListener('click', () => { TokenStore.clear(); ADMIN_LOGIN = null; renderAdminLogin(); });
     document.getElementById('formSaveBtn').addEventListener('click', saveProject);
     document.getElementById('formCancelBtn').addEventListener('click', resetForm);
     document.getElementById('addCatBtn').addEventListener('click', addCategory);
     document.getElementById('cancelCatBtn').addEventListener('click', resetCategoryForm);
-    document.getElementById('adminLogout').addEventListener('click', () => { sessionStorage.removeItem(CONFIG.AUTH_KEY); document.getElementById('adminOverlay').classList.remove('open'); });
+    document.getElementById('adminLogout').addEventListener('click', adminLogout);
 
     // Category edit/delete events
     document.getElementById('catList').addEventListener('click', e => {
@@ -531,16 +617,6 @@ async function deleteCategory(catId) {
 /* ═══════════════════════════════════════════
    TOKEN, PROJECT CRUD, GITHUB API
    ═══════════════════════════════════════════ */
-function saveToken() {
-    const v = document.getElementById('tokenInput').value.trim();
-    if (!v) { showToast('토큰을 입력해주세요', 'error'); return; }
-    localStorage.setItem(CONFIG.TOKEN_KEY, v);
-    document.getElementById('tokenStatus').className = 'token-status ok';
-    document.getElementById('tokenStatus').textContent = '✅ 토큰이 저장되었습니다';
-    document.getElementById('tokenSaveBtn').textContent = '변경';
-    showToast('GitHub 토큰 저장 완료', 'success');
-}
-
 function resetForm() {
     editingProjectId = null;
     document.getElementById('formTitle').textContent = '➕ 새 프로젝트 추가';
@@ -604,22 +680,30 @@ async function deleteProject(id) {
 }
 
 async function pushToGitHub(data) {
-    const token = localStorage.getItem(CONFIG.TOKEN_KEY);
-    if (!token) { showToast('GitHub 토큰을 먼저 설정해주세요', 'error'); return false; }
+    if (USING_FALLBACK) {
+        showToast('프로젝트 목록(projects.json)을 불러오지 못해 저장을 막았어요. 새로고침 후 다시 시도해 주세요.', 'error');
+        return false;
+    }
+    const token = TokenStore.get();
+    if (!token) { showToast('GitHub 토큰을 먼저 입력해주세요', 'error'); ADMIN_LOGIN = null; renderAdminLogin(); return false; }
     const saveBtn = document.getElementById('formSaveBtn');
     if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = '⏳ 저장 중...'; }
     try {
         const getRes = await fetch('https://api.github.com/repos/' + CONFIG.GITHUB_OWNER + '/' + CONFIG.GITHUB_REPO + '/contents/' + CONFIG.FILE_PATH, { headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.v3+json' } });
+        if (getRes.status === 401) throw Object.assign(new Error('토큰이 만료되었거나 삭제되었어요'), { expired: true });
         if (!getRes.ok) throw new Error((await getRes.json()).message || '파일을 찾을 수 없습니다');
         const fileInfo = await getRes.json();
         GITHUB_SHA = fileInfo.sha;
         const content = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2))));
         const putRes = await fetch('https://api.github.com/repos/' + CONFIG.GITHUB_OWNER + '/' + CONFIG.GITHUB_REPO + '/contents/' + CONFIG.FILE_PATH, { method: 'PUT', headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' }, body: JSON.stringify({ message: '📦 업데이트 (' + new Date().toLocaleString('ko-KR') + ')', content: content, sha: GITHUB_SHA }) });
+        if (putRes.status === 401) throw Object.assign(new Error('토큰이 만료되었거나 삭제되었어요'), { expired: true });
+        if (putRes.status === 403 || putRes.status === 404) throw new Error('이 토큰에 ' + CONFIG.GITHUB_REPO + ' 쓰기 권한이 없어요 (Contents: Read and write 확인)');
         if (!putRes.ok) throw new Error((await putRes.json()).message || '커밋 실패');
         return true;
     } catch (err) {
         console.error('GitHub API Error:', err);
         showToast('GitHub 저장 실패: ' + err.message, 'error');
+        if (err.expired) { TokenStore.clear(); ADMIN_LOGIN = null; renderAdminLogin('토큰이 만료되었거나 삭제되었어요. 새 토큰을 넣어 주세요.'); }
         return false;
     } finally {
         if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = '💾 저장 (GitHub 반영)'; }
