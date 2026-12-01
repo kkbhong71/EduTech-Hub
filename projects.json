@@ -573,6 +573,24 @@
         "Python"
       ],
       "status": "live"
+    },
+    {
+      "id": "p348511",
+      "name": "우리 반 고민 상담소",
+      "category": "school",
+      "url": "https://buly.kr/D3had4O",
+      "desc": "학생이 익명(닉네임) 또는 학번·이름으로 고민을 보내면 담임·전문상담교사가 웹에서 답장하는 학급별(6학급) 상담 웹앱. 확인 코드로 답장 확인, 교사 승인 후 이름 없이 올라가는 응원 게시판, 위기 단어 자동 표시와 109·1388·117 도움 안내, NEIS 입력용 엑셀 내려받기, 백업 후 초기화 기능을 갖춤.",
+      "tags": [
+        "Google Apps Script",
+        "Google Sheets",
+        "HTML",
+        "JavaScript",
+        "SheetJS",
+        "학급별 운영",
+        "상담",
+        "생활지도"
+      ],
+      "status": "live"
     }
   ]
 }
