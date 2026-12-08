@@ -37,7 +37,7 @@
     },
     {
       "id": "cat_mo4gs9xy",
-      "icon": "💡",
+      "icon": "🎨",
       "label": "BRAND IDENTITY"
     },
     {
@@ -169,7 +169,7 @@
     },
     {
       "id": "p074019",
-      "name": "식사 메뉴 추천 프로그램- 오늘 뭐 먹지",
+      "name": "오늘 뭐 먹지 — 식사 메뉴 추천",
       "category": "cat_mmvyhma3",
       "url": "https://claude.ai/public/artifacts/f2be1555-c5bb-432b-8a29-1d4225d7a009",
       "desc": "AI 셰프가 골라주는 완벽한 한 끼",
@@ -178,7 +178,7 @@
     },
     {
       "id": "p356565",
-      "name": "map-quest-game",
+      "name": "지도 퀘스트 게임",
       "category": "cat_mn53qvw9",
       "url": "https://kkbhong71.github.io/map-quest-game/",
       "desc": "초등학교 4학년 1학기 사회 1단원 \"다양한 정보가 담긴 지도\" 복습 게임",
@@ -190,7 +190,7 @@
     },
     {
       "id": "p969978",
-      "name": "home_letter_delivery",
+      "name": "가정통신문 배달부 제작 가이드",
       "category": "edu",
       "url": "https://kkbhong71.github.io/home-letter-delivery/",
       "desc": "가정통신문 배달부 제작 가이드 및 사용 설명서",
@@ -209,7 +209,7 @@
       "tags": [
         "Google Apps Script",
         "Code.gs",
-        "html"
+        "HTML"
       ],
       "status": "live"
     },
@@ -227,7 +227,7 @@
     },
     {
       "id": "p582268",
-      "name": "Student-Academic-Status",
+      "name": "3학년 가내신 대시보드",
       "category": "data",
       "url": "https://kkbhong71.github.io/Student-Academic-Status/",
       "desc": "오성중학교_3학년_가내신_대시보드",
@@ -270,7 +270,8 @@
       "tags": [
         "GitHub Pages",
         "HTML",
-        "Google Apps Script Code.gs"
+        "Google Apps Script",
+        "Code.gs"
       ],
       "status": "live"
     },
@@ -282,7 +283,8 @@
       "desc": "중등 기초 한자 900자 익히기",
       "tags": [
         "Google Apps Script",
-        "Code.gs html"
+        "Code.gs",
+        "HTML"
       ],
       "status": "live"
     },
@@ -294,7 +296,7 @@
       "desc": "국어 단원에 대한 온라인 학습지. Gemini(프롬프트)+Canva(코드 작성)",
       "tags": [
         "Gemini",
-        "Canva</ >코드"
+        "Canva 코드"
       ],
       "status": "live"
     },
@@ -317,7 +319,10 @@
       "url": "https://kkbhong71.github.io/pace-maker/",
       "desc": "Pace Maker (페이스메이커): 학생이 지치지 않고 완주할 수 있도록 곁에서 함께 뛰어주는 부모님의 마음을 담은 학습 플래너 웹앱",
       "tags": [
-        "Google Apps Script Code.gs GitHub Pages HTML"
+        "Google Apps Script",
+        "Code.gs",
+        "GitHub Pages",
+        "HTML"
       ],
       "status": "live"
     },
@@ -442,7 +447,7 @@
     },
     {
       "id": "p756070",
-      "name": "Exam Guard Pro- 정시시험 시간표 구성",
+      "name": "Exam Guard Pro — 정기시험 시간표 구성",
       "category": "school",
       "url": "https://buly.kr/APwznFA",
       "desc": "정기시험 시간표 작성을 위한 최적화 프로그램\n구글 시트 연동 및 과목 안배 최적화 시스템",
@@ -450,7 +455,7 @@
         "Gemini",
         "Google Apps Script",
         "Code.gs",
-        "html"
+        "HTML"
       ],
       "status": "live"
     },
@@ -464,7 +469,7 @@
         "Claude",
         "Google Apps Script",
         "Code.gs",
-        "html"
+        "HTML"
       ],
       "status": "live"
     },
@@ -477,7 +482,7 @@
       "tags": [
         "Google Apps Script",
         "Code.gs",
-        "html"
+        "HTML"
       ],
       "status": "live"
     },
@@ -490,7 +495,7 @@
       "tags": [
         "Google Apps Script",
         "Code.gs",
-        "index.html",
+        "HTML",
         "Gemini API"
       ],
       "status": "live"
@@ -536,12 +541,13 @@
     },
     {
       "id": "p931291",
-      "name": "ticket-press",
+      "name": "티켓 프레스 — 교환권 제작",
       "category": "school",
       "url": "https://kkbhong71.github.io/ticket-press/",
       "desc": "대회 기념품·수업 보상 교환권 제작. 일련번호 자동 발행,\n용도 7종·테마 6종, 명단 이름 인쇄, 교환 대장 CSV, A4 4매",
       "tags": [
-        "GitHub Pages · 단일 HTML"
+        "GitHub Pages",
+        "단일 HTML"
       ],
       "status": "live"
     },
