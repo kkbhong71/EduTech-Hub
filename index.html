@@ -167,6 +167,8 @@
         .remember{display:flex;align-items:center;justify-content:center;gap:0.4rem;margin-top:0.7rem;font-size:0.74rem;color:var(--stone-600);cursor:pointer;}
         .remember input{width:16px;height:16px;accent-color:var(--emerald-700);}
         .login-msg{margin-top:0.7rem;font-size:0.72rem;color:var(--rose-500);min-height:1em;}
+        .pw-box{margin:0.9rem auto 0.2rem;max-width:260px;}
+        .pw-box__title{font-size:0.75rem;font-weight:600;color:var(--stone-600);margin-bottom:0.35rem;}
         .login-guide{margin:1.1rem auto 0;max-width:420px;text-align:left;background:var(--stone-50);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:0.7rem 0.9rem;font-size:0.68rem;color:var(--stone-500);line-height:1.6;}
         .login-guide ol{padding-left:1.1rem;}
         .token-card{display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;background:var(--emerald-50);border:1px solid var(--emerald-200);border-radius:var(--radius-sm);padding:0.6rem 0.8rem;font-size:0.74rem;color:var(--emerald-900);}
@@ -227,6 +229,89 @@
             .nav__btn{scroll-snap-align:start;flex-shrink:0;}
             .admin-trigger{width:38px;height:38px;bottom:0.9rem;right:0.9rem;opacity:0.7;}
         }
+        /* ═══ App-store redesign ═══ */
+        .hero{padding:2.6rem 2rem 2.4rem;}
+        .hero__inner{max-width:1120px;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:end;gap:1.5rem;}
+        .hero__eyebrow::before{display:none;}
+        .hero__title{font-size:clamp(2rem,4.6vw,2.9rem);margin-bottom:0.45rem;}
+        .hero__desc{margin:0;max-width:none;}
+        .hero__metrics{margin-top:0;}
+        .nav,.search{max-width:1120px;}
+        .main{max-width:1120px;padding-top:1.8rem;}
+        .section{transform:translateY(12px);transition:opacity 0.4s ease-out,transform 0.4s ease-out;}
+
+        .featured{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:2.8rem;}
+        .featured__label{grid-column:1/-1;display:flex;align-items:baseline;gap:0.6rem;margin-bottom:0.1rem;}
+        .featured__label h2{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;font-size:1.35rem;font-weight:800;letter-spacing:-0.02em;color:var(--stone-900);}
+        .featured__label span{font-size:0.85rem;color:var(--stone-500);}
+        .feat{--h:158;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem;min-height:210px;padding:1.5rem;border-radius:24px;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;
+            background:radial-gradient(120% 90% at 100% 0%,hsl(calc(var(--h) + 18) 70% 58% / 0.55),transparent 60%),linear-gradient(140deg,hsl(var(--h) 62% 42%),hsl(calc(var(--h) + 14) 70% 24%));
+            box-shadow:0 18px 40px -22px hsl(var(--h) 70% 25%);transition:transform 0.35s cubic-bezier(0.22,1,0.36,1),box-shadow 0.35s;}
+        .feat::after{content:attr(data-glyph);position:absolute;right:-0.15em;bottom:-0.32em;font-family:'Noto Sans KR',sans-serif;font-weight:800;font-size:11rem;line-height:1;color:#fff;opacity:0.09;z-index:-1;pointer-events:none;}
+        .feat:hover{transform:translateY(-4px);box-shadow:0 26px 50px -24px hsl(var(--h) 70% 22%);}
+        .feat:focus-visible{outline:3px solid var(--emerald-400);outline-offset:3px;}
+        .feat__top{display:flex;align-items:center;gap:0.9rem;}
+        .feat__icon{width:64px;height:64px;flex-shrink:0;border-radius:18px;display:grid;place-items:center;font-family:'Noto Sans KR',sans-serif;font-weight:800;font-size:1.7rem;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 0 rgba(255,255,255,0.25);}
+        .feat__eyebrow{font-size:0.78rem;font-weight:600;letter-spacing:0.02em;opacity:0.85;}
+        .feat__name{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;font-size:1.4rem;font-weight:800;letter-spacing:-0.02em;line-height:1.25;}
+        .feat__desc{font-size:0.92rem;line-height:1.6;opacity:0.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:46ch;}
+        .feat__cta{align-self:flex-start;display:inline-flex;align-items:center;gap:0.35rem;margin-top:0.9rem;padding:0.5rem 1.1rem;border-radius:99px;background:#fff;color:hsl(var(--h) 65% 24%);font-size:0.85rem;font-weight:700;}
+        .feat:hover .feat__cta .card__go-arrow{transform:translateX(4px);}
+
+        .shelf-head{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.8rem;}
+        .shelf-head__icon{font-size:1.1rem;}
+        .shelf-head h2{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;font-size:1.2rem;font-weight:800;letter-spacing:-0.02em;color:var(--stone-900);}
+        .shelf-head__count{font-size:0.8rem;color:var(--stone-500);font-weight:500;}
+        .shelf-head__tools{margin-left:auto;display:flex;align-items:center;gap:0.35rem;}
+        .shelf-more{border:none;background:none;color:var(--emerald-700);font-family:'Noto Sans KR',sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;padding:0.35rem 0.5rem;border-radius:8px;}
+        .shelf-more:hover{background:var(--emerald-50);}
+        .shelf-arrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--stone-700);cursor:pointer;display:grid;place-items:center;font-size:1rem;transition:var(--transition);}
+        .shelf-arrow:hover:not(:disabled){background:var(--stone-900);color:#fff;border-color:var(--stone-900);}
+        .shelf-arrow:disabled{opacity:0.35;cursor:default;}
+        .shelf-more:focus-visible,.shelf-arrow:focus-visible{outline:3px solid var(--emerald-500);outline-offset:2px;}
+        .shelf{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5 * 0.75rem) / 6);gap:0.75rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 4px 10px;margin:0 -4px;}
+        .shelf::-webkit-scrollbar{display:none;}
+        .shelf.is-grid{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));grid-auto-columns:auto;overflow:visible;}
+        .is-grid-mode .shelf-arrow,.shelf-sec.is-open .shelf-arrow{display:none;}
+        .is-grid-mode .shelf-more{display:none;}
+
+        .app{position:relative;display:flex;flex-direction:column;gap:0.6rem;padding:0.8rem;border-radius:20px;text-decoration:none;color:inherit;scroll-snap-align:start;transition:background 0.25s,box-shadow 0.25s,transform 0.25s;}
+        .app:hover{background:var(--surface);box-shadow:var(--shadow-lg);transform:translateY(-3px);}
+        .app:focus-visible{outline:3px solid var(--emerald-500);outline-offset:2px;background:var(--surface);}
+        .app__icon{--h:158;position:relative;width:68px;height:68px;border-radius:20px;display:grid;place-items:center;font-family:'Noto Sans KR',sans-serif;font-weight:800;font-size:1.65rem;color:#fff;
+            background:radial-gradient(90% 80% at 85% 10%,hsl(calc(var(--h) + 20) 85% 66% / 0.75),transparent 60%),linear-gradient(145deg,hsl(var(--h) 65% 50%),hsl(calc(var(--h) + 12) 72% 32%));
+            box-shadow:0 10px 20px -12px hsl(var(--h) 70% 30%),inset 0 1px 0 rgba(255,255,255,0.3);transition:transform 0.3s;}
+        .app:hover .app__icon{transform:scale(1.05) rotate(-2deg);}
+        .app__name{font-weight:700;font-size:0.95rem;line-height:1.35;color:var(--stone-900);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+        .app__desc{font-size:0.82rem;line-height:1.5;color:var(--stone-600);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+        .app__badge{position:absolute;top:0.55rem;left:3.9rem;font-size:0.66rem;font-weight:700;padding:0.1rem 0.45rem;border-radius:99px;background:var(--amber-100);color:#92400e;border:2px solid var(--bg);}
+        .app__badge--colab{background:var(--violet-100);color:#5b21b6;}
+        .is-hidden{display:none!important;}
+        .shelf-arrow[hidden],.shelf-more[hidden]{display:none;}
+
+        @media(max-width:900px){
+            .shelf{grid-auto-columns:calc((100% - 3 * 0.75rem) / 4);}
+        }
+        @media(max-width:700px){
+            .hero__inner{grid-template-columns:1fr;text-align:center;}
+            .hero__metrics{justify-self:center;}
+            .featured{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -1.5rem 1rem;padding:0.4rem 1.5rem 2rem;scroll-padding-inline:1.5rem;}
+            .feat{box-shadow:0 14px 24px -18px hsl(var(--h) 70% 25%);}
+            .featured::-webkit-scrollbar{display:none;}
+            .featured__label{grid-column:auto;grid-row:1;display:none;}
+            .feat{scroll-snap-align:start;min-height:220px;}
+            .shelf{grid-auto-columns:40%;margin:0 -1.5rem;padding:6px 1.5rem 10px;scroll-padding-inline:1.5rem;}
+            .shelf.is-grid{grid-template-columns:repeat(2,1fr);margin:0;padding:6px 0 10px;}
+            .shelf-arrow{display:none;}
+        }
+        @media(max-width:600px){
+            .main{padding:1.4rem 1rem;}
+            .featured{margin:0 -1rem 0.8rem;padding:0.4rem 1rem 2rem;scroll-padding-inline:1rem;}
+            .hero{padding:1.8rem 1.2rem 1.6rem;}
+            .hero__title{font-size:1.9rem;}
+            .shelf{margin:0 -1rem;padding:6px 1rem 10px;scroll-padding-inline:1rem;}
+            .feat__name{font-size:1.25rem;}
+        }
     </style>
 </head>
 <body>
@@ -234,9 +319,9 @@
     <div class="hero__dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="hero__line"></div>
     <div class="hero__inner">
-        <div class="hero__eyebrow">오성중학교 EduTech Hub</div>
+        <div><div class="hero__eyebrow">오성중학교 EduTech Hub</div>
         <h1 class="hero__title" id="siteTitle">열정맨 <em>에듀테크</em> 허브</h1>
-        <p class="hero__desc" id="siteSub">교육 행정 시스템부터 데이터 사이언스까지, 학교를 위한 디지털 솔루션</p>
+        <p class="hero__desc" id="siteSub">교육 행정 시스템부터 데이터 사이언스까지, 학교를 위한 디지털 솔루션</p></div>
         <div class="hero__metrics">
             <div class="metric"><span class="metric__val" id="totalProjects">-</span><span class="metric__label">프로젝트</span></div>
             <div class="metric"><span class="metric__val" id="lastUpdateShort">-</span><span class="metric__label">최근 업데이트</span></div>
@@ -261,27 +346,73 @@ const CONFIG = {
     FILE_PATH: 'projects.json',
     // 관리자 비밀번호는 코드에 두지 않습니다. (공개 저장소라 누구나 볼 수 있기 때문)
     // 대신 저장소 주인(GITHUB_OWNER)의 GitHub 토큰인지 GitHub에 직접 확인해서 관리자 패널을 엽니다.
-    TOKEN_KEY: 'edutech_github_token'
+    TOKEN_KEY: 'edutech_github_token',          // (예전 방식: 토큰을 그대로 저장 — 이제는 옮긴 뒤 지움)
+    VAULT_KEY: 'edutech_token_vault',           // 비밀번호로 잠근(암호화한) 토큰
+    AUTO_LOCK_MIN: 10                           // 패널을 닫고 10분이 지나면 다시 비밀번호를 물어봄
 };
 
 /* ── 토큰 보관함 ──
- * '이 기기에서 기억하기' 체크 → localStorage (브라우저를 껐다 켜도 유지)
- * 체크 해제 → sessionStorage (이 탭을 닫으면 자동 삭제, 학교 공용 PC용)
- * 저장소가 막힌 브라우저에서도 동작하도록 메모리 변수를 예비로 둡니다. */
+ * 토큰은 화면을 연 동안 메모리에만 둡니다.
+ * '비밀번호로 잠가 저장'을 고르면 토큰을 선생님이 정한 비밀번호로 암호화(AES-GCM, PBKDF2 60만 회)해서
+ * 이 브라우저에 저장합니다. 비밀번호는 어디에도 저장되지 않고, 코드에도 없습니다.
+ * 저장된 값은 비밀번호 없이는 풀 수 없는 암호문입니다. */
 let memToken = null;
 let ADMIN_LOGIN = null; // 확인된 GitHub 아이디 (이 페이지를 연 동안만 기억)
+let PANEL_CLOSED_AT = null;
 const TokenStore = {
-    get() { try { return localStorage.getItem(CONFIG.TOKEN_KEY) || sessionStorage.getItem(CONFIG.TOKEN_KEY) || memToken; } catch (e) { return memToken; } },
-    remembered() { try { return !!localStorage.getItem(CONFIG.TOKEN_KEY); } catch (e) { return false; } },
-    set(v, remember) {
-        memToken = v;
-        try {
-            if (remember) { localStorage.setItem(CONFIG.TOKEN_KEY, v); sessionStorage.removeItem(CONFIG.TOKEN_KEY); }
-            else { sessionStorage.setItem(CONFIG.TOKEN_KEY, v); localStorage.removeItem(CONFIG.TOKEN_KEY); }
-        } catch (e) { /* 저장 못 해도 이 페이지에서는 memToken 으로 계속 사용 */ }
-    },
-    clear() { memToken = null; try { localStorage.removeItem(CONFIG.TOKEN_KEY); sessionStorage.removeItem(CONFIG.TOKEN_KEY); } catch (e) {} }
+    get() { return memToken; },
+    remembered() { return Vault.has(); },
+    set(v) { memToken = v; TokenStore.removeLegacy(); },
+    lock() { memToken = null; ADMIN_LOGIN = null; },
+    legacy() { try { return localStorage.getItem(CONFIG.TOKEN_KEY) || sessionStorage.getItem(CONFIG.TOKEN_KEY); } catch (e) { return null; } },
+    removeLegacy() { try { localStorage.removeItem(CONFIG.TOKEN_KEY); sessionStorage.removeItem(CONFIG.TOKEN_KEY); } catch (e) {} },
+    clear() { memToken = null; TokenStore.removeLegacy(); Vault.clear(); }
 };
+
+const Vault = {
+    has() { try { return !!localStorage.getItem(CONFIG.VAULT_KEY); } catch (e) { return false; } },
+    clear() { try { localStorage.removeItem(CONFIG.VAULT_KEY); } catch (e) {} },
+    _b64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))); },
+    _unb64(str) { return Uint8Array.from(atob(str), c => c.charCodeAt(0)); },
+    async _key(password, salt) {
+        const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    },
+    async lock(token, password) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await Vault._key(password, salt);
+        const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(token));
+        localStorage.setItem(CONFIG.VAULT_KEY, JSON.stringify({ v: 1, s: Vault._b64(salt), i: Vault._b64(iv), d: Vault._b64(data) }));
+    },
+    async unlock(password) {
+        const box = JSON.parse(localStorage.getItem(CONFIG.VAULT_KEY));
+        const key = await Vault._key(password, Vault._unb64(box.s));
+        const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: Vault._unb64(box.i) }, key, Vault._unb64(box.d));
+        return new TextDecoder().decode(plain); // 비밀번호가 틀리면 여기서 오류가 나요
+    }
+};
+
+// 비밀번호를 여러 번 틀리면 잠시 기다리게 함 (마구 대입 방지)
+const UnlockGuard = {
+    wait() { try { const t = +sessionStorage.getItem('edutech_unlock_wait') || 0; return Math.max(0, Math.ceil((t - Date.now()) / 1000)); } catch (e) { return 0; } },
+    fail() { try { const n = (+sessionStorage.getItem('edutech_unlock_fail') || 0) + 1; sessionStorage.setItem('edutech_unlock_fail', n); if (n >= 5) { sessionStorage.setItem('edutech_unlock_wait', Date.now() + 30000 * Math.pow(2, n - 5)); } return n; } catch (e) { return 0; } },
+    reset() { try { sessionStorage.removeItem('edutech_unlock_fail'); sessionStorage.removeItem('edutech_unlock_wait'); } catch (e) {} }
+};
+
+function pwFieldsHTML(title) {
+    return '<div class="pw-box"><div class="pw-box__title">' + title + '</div>' +
+        '<input type="password" class="admin-login__input" id="newPw" placeholder="새 비밀번호 (6자 이상)" autocomplete="new-password">' +
+        '<input type="password" class="admin-login__input" id="newPw2" placeholder="비밀번호 한 번 더" autocomplete="new-password" style="margin-top:0.4rem">' +
+        '<p class="help-text" style="text-align:center">비밀번호는 저장되지 않아요. 잊어버리면 토큰을 다시 넣고 새로 정하면 돼요.</p></div>';
+}
+function readNewPw() {
+    const a = document.getElementById('newPw').value, b = document.getElementById('newPw2').value;
+    if (a.length < 6) return { err: '비밀번호를 6자 이상으로 정해 주세요.' };
+    if (a !== b) return { err: '두 비밀번호가 서로 달라요. 다시 확인해 주세요.' };
+    return { pw: a };
+}
+
 
 // 토큰 확인: GitHub에 '이 토큰의 주인이 누구인지' 물어서 저장소 주인일 때만 통과
 async function verifyToken(token) {
@@ -376,13 +507,27 @@ async function loadData() {
 /* ═══════════════════════════════════════════
    RENDER SITE
    ═══════════════════════════════════════════ */
+const CAT_HUES = { school: 222, data: 188, edu: 32, science: 262, cat_mmvyhma3: 350, cat_mn53qvw9: 158, cat_mo4gs9xy: 205, cat_mo6i0nt7: 292 };
+function hashStr(t) { let h = 0; for (const ch of String(t)) h = (h * 31 + ch.codePointAt(0)) | 0; return Math.abs(h); }
+function hueFor(p) {
+    const base = CAT_HUES[p.category] != null ? CAT_HUES[p.category] : (hashStr(p.category) % 360);
+    return base + ((hashStr(p.name) % 5) - 2) * 7; // 같은 카테고리 안에서 색을 살짝씩 다르게
+}
+function glyphFor(p) {
+    if (p.glyph) return p.glyph;
+    let n = String(p.name).replace(/^\d{4}\s*/, '').replace(/^\d+학년\s*/, '').replace(/^(오성중학교|오성|우리\s*반|우리\s*학교|우리|Claude|AI)\s*/, '').trim() || p.name;
+    const ch = Array.from(n)[0] || '·';
+    return /[a-z]/i.test(ch) ? ch.toUpperCase() : ch;
+}
+
 function renderSite(data) {
     const { site, categories, projects } = data;
-    document.getElementById('siteTitle').innerHTML = site.title.replace('에듀테크', '<em>에듀테크</em>');
+    document.getElementById('siteTitle').innerHTML = esc(site.title).replace('에듀테크', '<em>에듀테크</em>');
     document.getElementById('siteSub').textContent = site.subtitle;
     document.getElementById('footerText').textContent = site.footer;
     document.getElementById('totalProjects').textContent = projects.length;
-    document.getElementById('totalCategories').textContent = categories.length;
+    document.getElementById('totalCategories').textContent = categories.filter(c => projects.some(p => p.category === c.id)).length;
+    const catLabel = {}; categories.forEach(c => catLabel[c.id] = c.label);
 
     const nav = document.getElementById('navContainer');
     nav.innerHTML = '<button class="nav__btn active" data-filter="all" aria-pressed="true">전체 ' + projects.length + '</button>';
@@ -394,34 +539,81 @@ function renderSite(data) {
 
     const main = document.getElementById('mainContent');
     main.innerHTML = '';
+
+    // ⭐ 대표 앱
+    const feats = projects.filter(p => p.featured).sort((a, b) => (+a.featured || 99) - (+b.featured || 99));
+    if (feats.length) {
+        const f = document.createElement('section');
+        f.className = 'featured'; f.id = 'featured'; f.setAttribute('aria-label', '추천 앱');
+        f.innerHTML = '<div class="featured__label"><h2>추천 앱</h2><span>가장 많이 쓰는 대표 웹앱</span></div>' + feats.map(p => featHTML(p, catLabel[p.category])).join('');
+        main.appendChild(f);
+    }
+
+    // 카테고리별 선반
     categories.forEach(cat => {
         const cp = projects.filter(p => p.category === cat.id);
         if (!cp.length) return;
         const sec = document.createElement('section');
-        sec.className = 'section';
+        sec.className = 'section shelf-sec';
         sec.dataset.category = cat.id;
-        sec.innerHTML = '<div class="section__header"><div class="section__icon-wrap" aria-hidden="true">' + esc(cat.icon) + '</div><h2 class="section__title">' + esc(cat.label) + '</h2><span class="section__count">' + cp.length + '개</span></div><div class="grid">' + cp.map((p, i) => cardHTML(p, cat.id, i)).join('') + '</div>';
+        const id = 'shelf-' + esc(cat.id);
+        sec.innerHTML = '<div class="shelf-head"><span class="shelf-head__icon" aria-hidden="true">' + esc(cat.icon) + '</span><h2>' + esc(cat.label) + '</h2><span class="shelf-head__count section__count-text">' + cp.length + '</span>' +
+            '<div class="shelf-head__tools"><button class="shelf-arrow" data-dir="-1" aria-label="' + esc(cat.label) + ' 이전" aria-controls="' + id + '">‹</button><button class="shelf-arrow" data-dir="1" aria-label="' + esc(cat.label) + ' 다음" aria-controls="' + id + '">›</button>' +
+            '<button class="shelf-more" aria-expanded="false" aria-controls="' + id + '">전체 보기</button></div></div>' +
+            '<div class="shelf" id="' + id + '">' + cp.map(p => tileHTML(p)).join('') + '</div>';
         main.appendChild(sec);
     });
 
     showLastUpdate();
     setupScrollEffects();
+    setupShelves();
+    if (typeof applyFilters === 'function' && document.getElementById('searchInput')) applyFilters();
 }
 
-function cardHTML(p, catId, i) {
-    const isColab = p.status === 'colab';
-    const allTags = (p.tags || []).filter(Boolean);
-    const shownTags = allTags.slice(0, 4);
-    let tags = shownTags.map(t => '<span class="tag">' + esc(t) + '</span>').join('');
-    if (allTags.length > 4) tags += '<span class="tag tag--more" title="' + esc(allTags.slice(4).join(', ')) + '">+' + (allTags.length - 4) + '</span>';
-    const badge = p.status === 'dev' ? '<span class="card__badge card__badge--dev">개발 중</span>' : (isColab ? '<span class="card__badge card__badge--colab">Colab</span>' : '');
-    const searchText = (p.name + ' ' + (p.desc || '') + ' ' + allTags.join(' ')).toLowerCase();
-    return '<div class="card" data-cat="' + esc(catId) + '" data-search="' + esc(searchText) + '" style="animation-delay:' + (Math.min(i, 6) * 0.04) + 's">' +
-        '<div class="card__head"><span class="card__status card__status--' + esc(p.status) + '"></span><span class="card__name">' + esc(p.name) + '</span>' + badge + '</div>' +
-        '<p class="card__desc" title="' + esc(p.desc || '') + '">' + esc(p.desc || '') + '</p>' +
-        (tags ? '<div class="card__tags">' + tags + '</div>' : '') +
-        '<a class="card__go' + (isColab ? ' card__go--colab' : '') + '" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + ' 열기 (새 탭)">' + (isColab ? 'Colab 열기' : '열기') + ' <span class="card__go-arrow" aria-hidden="true">→</span></a></div>';
+function featHTML(p, catName) {
+    const h = hueFor(p), g = glyphFor(p);
+    return '<a class="feat" style="--h:' + h + '" data-glyph="' + esc(g) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + ' 열기 (새 탭)">' +
+        '<div class="feat__top"><span class="feat__icon" aria-hidden="true">' + esc(g) + '</span><span class="feat__eyebrow">⭐ 추천 · ' + esc(catName || '') + '</span></div>' +
+        '<div><div class="feat__name">' + esc(p.name) + '</div><p class="feat__desc">' + esc(p.desc || '') + '</p><span class="feat__cta">열기 <span class="card__go-arrow" aria-hidden="true">→</span></span></div></a>';
 }
+
+function tileHTML(p) {
+    const tags = (p.tags || []).filter(Boolean);
+    const searchText = (p.name + ' ' + (p.desc || '') + ' ' + tags.join(' ')).toLowerCase();
+    const badge = p.status === 'dev' ? '<span class="app__badge">개발 중</span>' : (p.status === 'colab' ? '<span class="app__badge app__badge--colab">Colab</span>' : '');
+    return '<a class="app" data-search="' + esc(searchText) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener" title="' + esc(p.desc || p.name) + '" aria-label="' + esc(p.name) + ' 열기 (새 탭)">' +
+        '<span class="app__icon" style="--h:' + hueFor(p) + '" aria-hidden="true">' + esc(glyphFor(p)) + '</span>' + badge +
+        '<span class="app__name">' + esc(p.name) + '</span><span class="app__desc">' + esc(p.desc || '') + '</span></a>';
+}
+
+function updateArrows(sec) {
+    const shelf = sec.querySelector('.shelf');
+    const [prev, next] = sec.querySelectorAll('.shelf-arrow');
+    const overflow = shelf.scrollWidth > shelf.clientWidth + 4;
+    prev.hidden = next.hidden = !overflow;
+    sec.querySelector('.shelf-more').hidden = !overflow && !sec.classList.contains('is-open');
+    prev.disabled = shelf.scrollLeft <= 2;
+    next.disabled = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 2;
+}
+function setupShelves() {
+    document.querySelectorAll('.shelf-sec').forEach(sec => {
+        const shelf = sec.querySelector('.shelf');
+        sec.querySelectorAll('.shelf-arrow').forEach(b => b.addEventListener('click', () => shelf.scrollBy({ left: +b.dataset.dir * shelf.clientWidth * 0.9 })));
+        shelf.addEventListener('scroll', () => updateArrows(sec), { passive: true });
+        const more = sec.querySelector('.shelf-more');
+        more.addEventListener('click', () => {
+            const open = !sec.classList.contains('is-open');
+            sec.classList.toggle('is-open', open);
+            shelf.classList.toggle('is-grid', open);
+            more.textContent = open ? '접기' : '전체 보기';
+            more.setAttribute('aria-expanded', String(open));
+            if (!open) { shelf.scrollLeft = 0; sec.scrollIntoView({ block: 'nearest' }); }
+            updateArrows(sec);
+        });
+        updateArrows(sec);
+    });
+}
+window.addEventListener('resize', () => document.querySelectorAll('.shelf-sec').forEach(updateArrows));
 
 function showLastUpdate() {
     const d = LAST_MODIFIED;
@@ -439,21 +631,25 @@ function esc(t) {
 let CURRENT_FILTER = 'all';
 function applyFilters() {
     const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    const filtering = !!q || CURRENT_FILTER !== 'all';
+    document.body.classList.toggle('is-grid-mode', filtering);
+    const feat = document.getElementById('featured');
+    if (feat) feat.classList.toggle('is-hidden', filtering);
     let shown = 0;
-    document.querySelectorAll('.section').forEach(sec => {
+    document.querySelectorAll('.shelf-sec').forEach(sec => {
         const catOk = CURRENT_FILTER === 'all' || sec.dataset.category === CURRENT_FILTER;
-        let visibleCards = 0;
-        sec.querySelectorAll('.card').forEach(c => {
-            const ok = catOk && (!q || c.dataset.search.includes(q));
-            c.style.display = ok ? '' : 'none';
-            if (ok) visibleCards++;
+        let visible = 0;
+        sec.querySelectorAll('.app').forEach(a => {
+            const ok = catOk && (!q || a.dataset.search.includes(q));
+            a.classList.toggle('is-hidden', !ok);
+            if (ok) visible++;
         });
-        const show = visibleCards > 0;
-        const cnt = sec.querySelector('.section__count'); if (cnt) cnt.textContent = visibleCards + '개';
-        sec.style.display = show ? '' : 'none';
-        sec.dataset.hidden = show ? 'false' : 'true';
-        if (show) sec.classList.add('visible');
-        shown += visibleCards;
+        sec.classList.toggle('is-hidden', visible === 0);
+        if (visible) sec.classList.add('visible');
+        sec.querySelector('.shelf').classList.toggle('is-grid', filtering || sec.classList.contains('is-open'));
+        sec.querySelector('.section__count-text').textContent = visible;
+        shown += visible;
+        updateArrows(sec);
     });
     document.getElementById('emptyState').classList.toggle('show', shown === 0);
     document.getElementById('searchClear').classList.toggle('show', q.length > 0);
@@ -470,10 +666,7 @@ function setupFilters() {
         btn.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
         CURRENT_FILTER = btn.dataset.filter;
         applyFilters();
-        document.querySelectorAll('.section').forEach(sec => {
-            if (sec.style.display === 'none') return;
-            sec.querySelectorAll('.card').forEach((c, i) => { c.style.animation = 'none'; c.offsetHeight; c.style.animation = 'cardReveal 0.45s ease-out ' + (Math.min(i, 6) * 0.04) + 's forwards'; });
-        });
+        window.scrollTo({ top: Math.min(window.scrollY, document.getElementById('navWrap').offsetTop), behavior: 'smooth' });
     });
     const input = document.getElementById('searchInput');
     input.addEventListener('input', applyFilters);
@@ -500,17 +693,92 @@ function setupAdmin() {
     const close = document.getElementById('adminClose');
     trigger.addEventListener('click', async () => {
         overlay.classList.add('open');
-        if (ADMIN_LOGIN) { renderAdminMain(); return; }
-        const saved = TokenStore.get();
-        if (!saved) { renderAdminLogin(); return; }
-        // 저장된 토큰이 있으면 아직 유효한지 확인하고 바로 들어감
-        document.getElementById('adminBody').innerHTML = '<div class="loading"><div class="loading__spinner"></div>저장된 토큰을 확인하는 중...</div>';
-        const r = await verifyToken(saved);
-        if (r.ok) { ADMIN_LOGIN = r.login; renderAdminMain(); }
-        else { TokenStore.clear(); renderAdminLogin(r.msg); }
+        // 패널을 닫은 지 오래되었으면 다시 잠금
+        if (ADMIN_LOGIN && PANEL_CLOSED_AT && Date.now() - PANEL_CLOSED_AT > CONFIG.AUTO_LOCK_MIN * 60000 && Vault.has()) TokenStore.lock();
+        if (ADMIN_LOGIN && TokenStore.get()) { renderAdminMain(); return; }
+        const legacy = TokenStore.legacy();
+        if (legacy) { // 예전 방식으로 그대로 저장된 토큰 → 확인 후 비밀번호로 잠그도록 안내
+            document.getElementById('adminBody').innerHTML = '<div class="loading"><div class="loading__spinner"></div>저장된 토큰을 확인하는 중...</div>';
+            const r = await verifyToken(legacy);
+            if (!r.ok) { TokenStore.clear(); renderAdminLogin(r.msg); return; }
+            memToken = legacy; ADMIN_LOGIN = r.login;
+            renderSetPassword();
+            return;
+        }
+        if (Vault.has()) { renderUnlock(); return; }
+        renderAdminLogin();
     });
-    close.addEventListener('click', () => overlay.classList.remove('open'));
-    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+    const closePanel = () => { overlay.classList.remove('open'); PANEL_CLOSED_AT = Date.now(); };
+    close.addEventListener('click', closePanel);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closePanel(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closePanel(); });
+}
+
+/* 비밀번호로 들어가기 */
+function renderUnlock(message) {
+    document.getElementById('adminBody').innerHTML =
+        '<div class="admin-login"><div class="admin-login__icon">🔒</div><div class="admin-login__title">관리자 비밀번호</div>' +
+        '<div class="admin-login__desc">이 기기에 잠가 둔 토큰을 비밀번호로 열어요</div>' +
+        '<input type="password" class="admin-login__input" id="unlockPw" placeholder="비밀번호" autocomplete="current-password">' +
+        '<br><button class="admin-login__btn" id="unlockBtn">들어가기</button>' +
+        '<div class="login-msg" id="loginMsg"></div>' +
+        '<p class="help-text" style="text-align:center;margin-top:1rem"><a href="#" id="forgotPw">비밀번호를 잊었어요 · 토큰 다시 넣기</a></p></div>';
+    const input = document.getElementById('unlockPw'), btn = document.getElementById('unlockBtn'), msg = document.getElementById('loginMsg');
+    if (message) msg.textContent = message;
+    input.focus();
+    const doUnlock = async () => {
+        const w = UnlockGuard.wait();
+        if (w) { msg.textContent = '여러 번 틀려서 ' + w + '초 뒤에 다시 시도할 수 있어요.'; return; }
+        if (!input.value) { msg.textContent = '비밀번호를 입력해 주세요.'; return; }
+        btn.disabled = true; btn.textContent = '⏳ 여는 중...'; msg.textContent = '';
+        let token;
+        try { token = await Vault.unlock(input.value); }
+        catch (e) {
+            const n = UnlockGuard.fail();
+            btn.disabled = false; btn.textContent = '들어가기';
+            msg.textContent = '비밀번호가 맞지 않아요.' + (n >= 5 ? ' 잠시 기다렸다가 다시 시도해 주세요.' : '');
+            input.value = ''; input.classList.add('error'); setTimeout(() => input.classList.remove('error'), 500); input.focus();
+            return;
+        }
+        UnlockGuard.reset();
+        const r = await verifyToken(token);
+        btn.disabled = false; btn.textContent = '들어가기';
+        if (!r.ok) { Vault.clear(); renderAdminLogin(r.msg + ' (잠가 둔 토큰을 지웠어요)'); return; }
+        TokenStore.set(token); ADMIN_LOGIN = r.login;
+        showToast(r.login + ' 계정으로 들어왔어요', 'success');
+        renderAdminMain();
+    };
+    btn.addEventListener('click', doUnlock);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') doUnlock(); });
+    document.getElementById('forgotPw').addEventListener('click', e => {
+        e.preventDefault();
+        if (!confirm('잠가 둔 토큰을 지우고 토큰을 다시 넣을까요?')) return;
+        Vault.clear(); UnlockGuard.reset(); renderAdminLogin();
+    });
+}
+
+/* 예전 방식으로 저장된 토큰을 비밀번호로 잠그기 */
+function renderSetPassword() {
+    document.getElementById('adminBody').innerHTML =
+        '<div class="admin-login"><div class="admin-login__icon">🛡️</div><div class="admin-login__title">관리자 비밀번호 정하기</div>' +
+        '<div class="admin-login__desc">이 기기에 토큰이 그대로 저장되어 있어요.<br>비밀번호를 정하면 토큰을 잠가 두고, 다음부터는 비밀번호로 들어와요.</div>' +
+        pwFieldsHTML('') +
+        '<button class="admin-login__btn" id="setPwBtn">잠그고 들어가기</button>' +
+        '<div class="login-msg" id="loginMsg"></div>' +
+        '<p class="help-text" style="text-align:center;margin-top:0.8rem"><a href="#" id="skipPw">저장하지 않고 이번만 사용하기</a></p></div>';
+    const msg = document.getElementById('loginMsg'), btn = document.getElementById('setPwBtn');
+    document.getElementById('newPw').focus();
+    const doSet = async () => {
+        const r = readNewPw(); if (r.err) { msg.textContent = r.err; return; }
+        btn.disabled = true; btn.textContent = '⏳ 잠그는 중...';
+        try { await Vault.lock(memToken, r.pw); } catch (e) { btn.disabled = false; btn.textContent = '잠그고 들어가기'; msg.textContent = '이 브라우저에서는 잠가 저장할 수 없어요. 이번만 사용해 주세요.'; return; }
+        TokenStore.removeLegacy();
+        showToast('토큰을 비밀번호로 잠가 두었어요', 'success');
+        renderAdminMain();
+    };
+    btn.addEventListener('click', doSet);
+    document.getElementById('newPw2').addEventListener('keydown', e => { if (e.key === 'Enter') doSet(); });
+    document.getElementById('skipPw').addEventListener('click', e => { e.preventDefault(); TokenStore.removeLegacy(); renderAdminMain(); });
 }
 
 function renderAdminLogin(message) {
@@ -518,7 +786,8 @@ function renderAdminLogin(message) {
         '<div class="admin-login"><div class="admin-login__icon">🔐</div><div class="admin-login__title">관리자 인증</div>' +
         '<div class="admin-login__desc">' + CONFIG.GITHUB_OWNER + ' 계정의 GitHub 토큰을 입력하세요</div>' +
         '<input type="password" class="admin-login__input" id="adminToken" placeholder="github_pat_... 또는 ghp_..." autocomplete="off">' +
-        '<label class="remember"><input type="checkbox" id="rememberToken" checked> 이 기기에서 기억하기 <span style="color:var(--text-muted)">(학교 공용 PC는 해제)</span></label>' +
+        '<label class="remember"><input type="checkbox" id="rememberToken" checked> 이 기기에 비밀번호로 잠가 저장 <span style="color:var(--text-muted)">(다음부터 비밀번호로 입장)</span></label>' +
+        '<div id="pwArea">' + pwFieldsHTML('') + '</div>' +
         '<br><button class="admin-login__btn" id="adminLoginBtn">확인하고 들어가기</button>' +
         '<div class="login-msg" id="loginMsg"></div>' +
         '<div class="login-guide"><strong>토큰 만들기 (권장: fine-grained)</strong><ol>' +
@@ -529,16 +798,21 @@ function renderAdminLogin(message) {
     const input = document.getElementById('adminToken'), btn = document.getElementById('adminLoginBtn'), msg = document.getElementById('loginMsg');
     if (message) msg.textContent = message;
     input.focus();
+    const remember = document.getElementById('rememberToken');
+    remember.addEventListener('change', () => { document.getElementById('pwArea').style.display = remember.checked ? '' : 'none'; });
     const doLogin = async () => {
         const token = input.value.trim();
+        let newPw = null;
+        if (remember.checked) { const r0 = readNewPw(); if (r0.err) { msg.textContent = r0.err; return; } newPw = r0.pw; }
         if (!token) { msg.textContent = '토큰을 입력해 주세요.'; input.classList.add('error'); setTimeout(() => input.classList.remove('error'), 500); return; }
         btn.disabled = true; btn.textContent = '⏳ 확인 중...'; msg.textContent = '';
         const r = await verifyToken(token);
         btn.disabled = false; btn.textContent = '확인하고 들어가기';
         if (!r.ok) { msg.textContent = r.msg; input.classList.add('error'); setTimeout(() => input.classList.remove('error'), 500); return; }
-        TokenStore.set(token, document.getElementById('rememberToken').checked);
+        TokenStore.set(token);
         ADMIN_LOGIN = r.login;
-        showToast(r.login + ' 계정으로 확인되었어요', 'success');
+        if (newPw) { try { await Vault.lock(token, newPw); } catch (e) { showToast('잠가 저장하지 못했어요. 이번만 사용해요.', 'error'); } } else { Vault.clear(); }
+        showToast(r.login + ' 계정으로 확인되었어요' + (newPw ? ' · 다음부터 비밀번호로 들어와요' : ''), 'success');
         renderAdminMain();
     };
     btn.addEventListener('click', doLogin);
@@ -546,11 +820,10 @@ function renderAdminLogin(message) {
 }
 
 function adminLogout() {
-    // 토큰을 이 기기에서 완전히 지우고 패널을 닫음
-    TokenStore.clear();
-    ADMIN_LOGIN = null;
+    // 메모리의 토큰만 비우고 패널을 닫음 (잠가 둔 토큰은 남아 있어 다음에 비밀번호로 들어옴)
+    TokenStore.lock();
     document.getElementById('adminOverlay').classList.remove('open');
-    showToast('로그아웃했어요. 이 기기에 저장된 토큰도 지웠어요.', 'info');
+    showToast(Vault.has() ? '잠갔어요. 다음에는 비밀번호로 들어와요.' : '나갔어요. 다음에는 토큰을 다시 넣어야 해요.', 'info');
 }
 
 function renderAdminMain() {
@@ -569,19 +842,19 @@ function renderAdminMain() {
 
     document.getElementById('adminBody').innerHTML =
         // Token section
-        '<div class="admin-section"><div class="admin-section__title">🔑 GitHub 토큰</div><div class="token-card"><div class="token-card__info">✅ <strong>' + ADMIN_LOGIN + '</strong> 계정 토큰으로 연결됨<span class="token-card__where">' + (remembered ? '이 기기에 기억됨 · 다음에도 바로 들어와요' : '이 탭에서만 사용 · 탭을 닫으면 자동으로 지워져요') + '</span></div><button class="btn btn--secondary" id="tokenChangeBtn">토큰 바꾸기</button></div><p class="help-text">토큰이 만료되면 저장할 때 알려 드려요. 학교 공용 PC에서는 사용 후 아래 [로그아웃]을 눌러 주세요.</p></div>' +
+        '<div class="admin-section"><div class="admin-section__title">🔑 GitHub 토큰</div><div class="token-card"><div class="token-card__info">✅ <strong>' + ADMIN_LOGIN + '</strong> 계정 토큰으로 연결됨<span class="token-card__where">' + (remembered ? '🔒 이 기기에 비밀번호로 잠가 저장됨 · 다음에는 비밀번호로 들어와요' : '이 화면에서만 사용 · 새로고침하거나 탭을 닫으면 지워져요') + '</span></div><button class="btn btn--secondary" id="tokenChangeBtn">토큰 바꾸기</button></div><p class="help-text">토큰이 만료되면 저장할 때 알려 드려요. 작업이 끝나면 아래 [잠그기]를 누르세요. 패널을 닫고 ' + CONFIG.AUTO_LOCK_MIN + '분이 지나도 자동으로 잠겨요.</p></div>' +
 
         // Category management section (NEW!)
         '<div class="admin-section"><div class="admin-section__title">📂 카테고리 관리 (' + categories.length + '개)</div><div id="catList">' + catListHTML + '</div><div class="admin-section__title" id="catFormTitle" style="margin-top:0.7rem;font-size:0.72rem;">➕ 새 카테고리 추가</div><div class="cat-add-bar"><input type="text" class="cat-icon-input" id="newCatIcon" placeholder="🆕" maxlength="2"><input type="text" id="newCatLabel" placeholder="카테고리 이름"><button id="addCatBtn">추가</button><button id="cancelCatBtn" class="btn btn--secondary" style="display:none;padding:0.4rem 0.6rem;font-size:0.72rem;">취소</button></div><p class="help-text">아이콘은 이모지를 사용하세요 (예: 🔧 💡 🎮 📐 🌐)</p></div>' +
 
         // Project form section
-        '<div class="admin-section"><div class="admin-section__title" id="formTitle">➕ 새 프로젝트 추가</div><div class="form-grid"><div class="form-field"><label>프로젝트 이름 *</label><input type="text" id="fName" placeholder="예: 출결 관리 시스템"></div><div class="form-field"><label>카테고리 *</label><select id="fCategory">' + catOptions + '</select></div><div class="form-field form-grid--full"><label>URL *</label><input type="text" id="fUrl" placeholder="https://..."></div><div class="form-field form-grid--full"><label>설명</label><textarea id="fDesc" placeholder="프로젝트에 대한 간단한 설명"></textarea></div><div class="form-field"><label>태그 (쉼표 구분)</label><input type="text" id="fTags" placeholder="Flask, Render"></div><div class="form-field"><label>상태</label><select id="fStatus"><option value="live">🟢 운영 중</option><option value="dev">🟡 개발 중</option><option value="colab">🔵 Colab</option></select></div><div class="form-actions"><button class="btn btn--primary" id="formSaveBtn">💾 저장 (GitHub 반영)</button><button class="btn btn--secondary" id="formCancelBtn" style="display:none">취소</button></div></div></div>' +
+        '<div class="admin-section"><div class="admin-section__title" id="formTitle">➕ 새 프로젝트 추가</div><div class="form-grid"><div class="form-field"><label>프로젝트 이름 *</label><input type="text" id="fName" placeholder="예: 출결 관리 시스템"></div><div class="form-field"><label>카테고리 *</label><select id="fCategory">' + catOptions + '</select></div><div class="form-field form-grid--full"><label>URL *</label><input type="text" id="fUrl" placeholder="https://..."></div><div class="form-field form-grid--full"><label>설명</label><textarea id="fDesc" placeholder="프로젝트에 대한 간단한 설명"></textarea></div><div class="form-field"><label>태그 (쉼표 구분)</label><input type="text" id="fTags" placeholder="Flask, Render"></div><div class="form-field"><label>상태</label><select id="fStatus"><option value="live">🟢 운영 중</option><option value="dev">🟡 개발 중</option><option value="colab">🔵 Colab</option></select></div><div class="form-field form-grid--full"><label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.75rem;"><input type="checkbox" id="fFeatured" style="width:auto"> ⭐ 맨 위 추천 앱에 크게 보이기</label></div><div class="form-actions"><button class="btn btn--primary" id="formSaveBtn">💾 저장 (GitHub 반영)</button><button class="btn btn--secondary" id="formCancelBtn" style="display:none">취소</button></div></div></div>' +
 
         // Project list section
         '<div class="admin-section"><div class="admin-section__title">📋 프로젝트 목록 (' + projects.length + '개)</div><div id="adminProjectList">' + projects.map(p => adminProjectHTML(p)).join('') + '</div></div>' +
 
         // Logout
-        '<div style="text-align:center;padding-top:0.4rem;"><button class="btn btn--secondary" id="adminLogout">🚪 로그아웃 (이 기기에서 토큰 지우기)</button></div>';
+        '<div style="text-align:center;padding-top:0.4rem;"><button class="btn btn--primary" id="adminLogout">🔒 잠그기</button> <button class="btn btn--secondary" id="adminForget">🗑️ 이 기기에서 토큰 지우기</button></div>';
 
     // Event bindings
     document.getElementById('tokenChangeBtn').addEventListener('click', () => { TokenStore.clear(); ADMIN_LOGIN = null; renderAdminLogin(); });
@@ -590,6 +863,7 @@ function renderAdminMain() {
     document.getElementById('addCatBtn').addEventListener('click', addCategory);
     document.getElementById('cancelCatBtn').addEventListener('click', resetCategoryForm);
     document.getElementById('adminLogout').addEventListener('click', adminLogout);
+    document.getElementById('adminForget').addEventListener('click', () => { if (!confirm('이 기기에 저장된 토큰을 완전히 지울까요? 다음에는 토큰을 다시 넣어야 해요.')) return; TokenStore.clear(); ADMIN_LOGIN = null; document.getElementById('adminOverlay').classList.remove('open'); showToast('이 기기에서 토큰을 지웠어요', 'info'); });
 
     // Category edit/delete events
     document.getElementById('catList').addEventListener('click', e => {
@@ -709,6 +983,7 @@ function resetForm() {
     ['fName', 'fUrl', 'fDesc', 'fTags'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('fCategory').value = SITE_DATA.categories[0]?.id || '';
     document.getElementById('fStatus').value = 'live';
+    document.getElementById('fFeatured').checked = false;
     document.getElementById('formSaveBtn').textContent = '💾 저장 (GitHub 반영)';
     document.getElementById('formCancelBtn').style.display = 'none';
 }
@@ -724,6 +999,7 @@ function startEdit(id) {
     document.getElementById('fDesc').value = p.desc;
     document.getElementById('fTags').value = p.tags.join(', ');
     document.getElementById('fStatus').value = p.status;
+    document.getElementById('fFeatured').checked = !!p.featured;
     document.getElementById('formSaveBtn').textContent = '💾 수정 저장';
     document.getElementById('formCancelBtn').style.display = '';
     document.getElementById('formTitle').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -736,15 +1012,16 @@ async function saveProject() {
     const desc = document.getElementById('fDesc').value.trim();
     const tags = document.getElementById('fTags').value.split(',').map(t => t.trim()).filter(Boolean);
     const status = document.getElementById('fStatus').value;
+    const featured = document.getElementById('fFeatured').checked;
 
     if (!name) { showToast('프로젝트 이름을 입력해주세요', 'error'); return; }
     if (!url) { showToast('URL을 입력해주세요', 'error'); return; }
 
     if (editingProjectId) {
         const idx = SITE_DATA.projects.findIndex(p => p.id === editingProjectId);
-        if (idx !== -1) SITE_DATA.projects[idx] = { ...SITE_DATA.projects[idx], name, category, url, desc, tags, status };
+        if (idx !== -1) SITE_DATA.projects[idx] = { ...SITE_DATA.projects[idx], name, category, url, desc, tags, status, featured: featured ? (SITE_DATA.projects[idx].featured || true) : false };
     } else {
-        SITE_DATA.projects.push({ id: 'p' + String(Date.now()).slice(-6), name, category, url, desc, tags, status });
+        SITE_DATA.projects.push({ id: 'p' + String(Date.now()).slice(-6), name, category, url, desc, tags, status, featured });
     }
 
     const saved = await pushToGitHub(SITE_DATA);

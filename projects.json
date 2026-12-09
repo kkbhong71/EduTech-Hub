@@ -484,7 +484,8 @@
         "Code.gs",
         "HTML"
       ],
-      "status": "live"
+      "status": "live",
+      "featured": 4
     },
     {
       "id": "p657722",
@@ -578,7 +579,8 @@
         "pyhwpx",
         "Python"
       ],
-      "status": "live"
+      "status": "live",
+      "featured": 2
     },
     {
       "id": "p348511",
@@ -596,7 +598,8 @@
         "상담",
         "생활지도"
       ],
-      "status": "live"
+      "status": "live",
+      "featured": 1
     },
     {
       "id": "p525093",
@@ -614,7 +617,8 @@
         "TTS",
         "학습관리"
       ],
-      "status": "live"
+      "status": "live",
+      "featured": 3
     }
   ]
 }
