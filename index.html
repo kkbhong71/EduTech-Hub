@@ -312,6 +312,30 @@
             .shelf{margin:0 -1rem;padding:6px 1rem 10px;scroll-padding-inline:1rem;}
             .feat__name{font-size:1.25rem;}
         }
+        /* ═══ Category-colored card grid ═══ */
+        .cat-sec{--h:158;margin-bottom:2.6rem;}
+        .cat-head{display:flex;align-items:center;gap:0.7rem;padding-bottom:0.8rem;margin-bottom:1.1rem;position:relative;}
+        .cat-head::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,hsl(var(--h) 65% 48%),hsl(var(--h) 65% 48% / 0.25) 45%,transparent);}
+        .cat-head__icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;background:hsl(var(--h) 80% 95%);border:1px solid hsl(var(--h) 60% 86%);}
+        .cat-head h2{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;color:hsl(var(--h) 55% 22%);}
+        .cat-head__count{margin-left:auto;font-size:0.8rem;font-weight:700;padding:0.2rem 0.7rem;border-radius:99px;background:hsl(var(--h) 80% 95%);color:hsl(var(--h) 55% 30%);border:1px solid hsl(var(--h) 60% 86%);}
+        .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;}
+        .acard{position:relative;display:flex;flex-direction:column;gap:0.7rem;padding:1.15rem 1.2rem 1rem;background:var(--surface);border:1px solid var(--border);border-top:4px solid hsl(var(--h) 62% 50%);border-radius:16px;text-decoration:none;color:inherit;transition:transform 0.3s cubic-bezier(0.22,1,0.36,1),box-shadow 0.3s,border-color 0.3s;}
+        .acard:hover{transform:translateY(-4px);box-shadow:0 16px 34px -18px hsl(var(--h) 60% 30% / 0.45);border-color:hsl(var(--h) 55% 80%);border-top-color:hsl(var(--h) 62% 45%);}
+        .acard:focus-visible{outline:3px solid hsl(var(--h) 62% 50%);outline-offset:3px;}
+        .acard__head{display:flex;align-items:center;gap:0.8rem;}
+        .acard__icon{flex-shrink:0;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:'Noto Sans KR',sans-serif;font-weight:800;font-size:1.2rem;color:#fff;
+            background:radial-gradient(90% 80% at 85% 10%,hsl(calc(var(--ah) + 20) 85% 66% / 0.7),transparent 60%),linear-gradient(145deg,hsl(var(--ah) 65% 50%),hsl(calc(var(--ah) + 12) 72% 32%));box-shadow:0 8px 16px -10px hsl(var(--ah) 70% 30%),inset 0 1px 0 rgba(255,255,255,0.3);}
+        .acard__name{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;font-size:1.02rem;font-weight:700;line-height:1.35;color:var(--stone-900);}
+        .acard__badge{margin-left:auto;flex-shrink:0;font-size:0.7rem;font-weight:700;padding:0.12rem 0.5rem;border-radius:99px;background:var(--amber-100);color:#92400e;}
+        .acard__badge--colab{background:var(--violet-100);color:#5b21b6;}
+        .acard__desc{font-size:0.9rem;line-height:1.65;color:var(--stone-600);flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+        .acard__tags{display:flex;flex-wrap:wrap;gap:0.3rem;}
+        .acard__foot{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding-top:0.15rem;}
+        .acard__go{font-size:0.85rem;font-weight:700;color:hsl(var(--h) 60% 32%);white-space:nowrap;}
+        .acard__go .card__go-arrow{display:inline-block;transition:transform 0.25s;}
+        .acard:hover .acard__go .card__go-arrow{transform:translateX(4px);}
+        @media(max-width:600px){ .cards{grid-template-columns:1fr;} .cat-head h2{font-size:1.12rem;} }
     </style>
 </head>
 <body>
@@ -549,24 +573,22 @@ function renderSite(data) {
         main.appendChild(f);
     }
 
-    // 카테고리별 선반
+    // 카테고리별 카드 (모두 펼침, 카테고리 색으로 구분)
     categories.forEach(cat => {
         const cp = projects.filter(p => p.category === cat.id);
         if (!cp.length) return;
+        const h = CAT_HUES[cat.id] != null ? CAT_HUES[cat.id] : (hashStr(cat.id) % 360);
         const sec = document.createElement('section');
-        sec.className = 'section shelf-sec';
+        sec.className = 'section cat-sec shelf-sec';
+        sec.style.setProperty('--h', h);
         sec.dataset.category = cat.id;
-        const id = 'shelf-' + esc(cat.id);
-        sec.innerHTML = '<div class="shelf-head"><span class="shelf-head__icon" aria-hidden="true">' + esc(cat.icon) + '</span><h2>' + esc(cat.label) + '</h2><span class="shelf-head__count section__count-text">' + cp.length + '</span>' +
-            '<div class="shelf-head__tools"><button class="shelf-arrow" data-dir="-1" aria-label="' + esc(cat.label) + ' 이전" aria-controls="' + id + '">‹</button><button class="shelf-arrow" data-dir="1" aria-label="' + esc(cat.label) + ' 다음" aria-controls="' + id + '">›</button>' +
-            '<button class="shelf-more" aria-expanded="false" aria-controls="' + id + '">전체 보기</button></div></div>' +
-            '<div class="shelf" id="' + id + '">' + cp.map(p => tileHTML(p)).join('') + '</div>';
+        sec.innerHTML = '<div class="cat-head"><span class="cat-head__icon" aria-hidden="true">' + esc(cat.icon) + '</span><h2>' + esc(cat.label) + '</h2><span class="cat-head__count"><span class="section__count-text">' + cp.length + '</span>개</span></div>' +
+            '<div class="cards">' + cp.map(p => tileHTML(p)).join('') + '</div>';
         main.appendChild(sec);
     });
 
     showLastUpdate();
     setupScrollEffects();
-    setupShelves();
     if (typeof applyFilters === 'function' && document.getElementById('searchInput')) applyFilters();
 }
 
@@ -580,40 +602,15 @@ function featHTML(p, catName) {
 function tileHTML(p) {
     const tags = (p.tags || []).filter(Boolean);
     const searchText = (p.name + ' ' + (p.desc || '') + ' ' + tags.join(' ')).toLowerCase();
-    const badge = p.status === 'dev' ? '<span class="app__badge">개발 중</span>' : (p.status === 'colab' ? '<span class="app__badge app__badge--colab">Colab</span>' : '');
-    return '<a class="app" data-search="' + esc(searchText) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener" title="' + esc(p.desc || p.name) + '" aria-label="' + esc(p.name) + ' 열기 (새 탭)">' +
-        '<span class="app__icon" style="--h:' + hueFor(p) + '" aria-hidden="true">' + esc(glyphFor(p)) + '</span>' + badge +
-        '<span class="app__name">' + esc(p.name) + '</span><span class="app__desc">' + esc(p.desc || '') + '</span></a>';
+    const shown = tags.slice(0, 4).map(t => '<span class="tag">' + esc(t) + '</span>').join('') + (tags.length > 4 ? '<span class="tag tag--more" title="' + esc(tags.slice(4).join(', ')) + '">+' + (tags.length - 4) + '</span>' : '');
+    const badge = p.status === 'dev' ? '<span class="acard__badge">개발 중</span>' : (p.status === 'colab' ? '<span class="acard__badge acard__badge--colab">Colab</span>' : '');
+    return '<a class="acard app" data-search="' + esc(searchText) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener" title="' + esc(p.desc || p.name) + '" aria-label="' + esc(p.name) + ' 열기 (새 탭)">' +
+        '<div class="acard__head"><span class="acard__icon" style="--ah:' + hueFor(p) + '" aria-hidden="true">' + esc(glyphFor(p)) + '</span><span class="acard__name">' + esc(p.name) + '</span>' + badge + '</div>' +
+        '<p class="acard__desc">' + esc(p.desc || '') + '</p>' +
+        (shown ? '<div class="acard__tags">' + shown + '</div>' : '') +
+        '<div class="acard__foot"><span class="acard__go">' + (p.status === 'colab' ? 'Colab 열기' : '열기') + ' <span class="card__go-arrow" aria-hidden="true">→</span></span></div></a>';
 }
 
-function updateArrows(sec) {
-    const shelf = sec.querySelector('.shelf');
-    const [prev, next] = sec.querySelectorAll('.shelf-arrow');
-    const overflow = shelf.scrollWidth > shelf.clientWidth + 4;
-    prev.hidden = next.hidden = !overflow;
-    sec.querySelector('.shelf-more').hidden = !overflow && !sec.classList.contains('is-open');
-    prev.disabled = shelf.scrollLeft <= 2;
-    next.disabled = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 2;
-}
-function setupShelves() {
-    document.querySelectorAll('.shelf-sec').forEach(sec => {
-        const shelf = sec.querySelector('.shelf');
-        sec.querySelectorAll('.shelf-arrow').forEach(b => b.addEventListener('click', () => shelf.scrollBy({ left: +b.dataset.dir * shelf.clientWidth * 0.9 })));
-        shelf.addEventListener('scroll', () => updateArrows(sec), { passive: true });
-        const more = sec.querySelector('.shelf-more');
-        more.addEventListener('click', () => {
-            const open = !sec.classList.contains('is-open');
-            sec.classList.toggle('is-open', open);
-            shelf.classList.toggle('is-grid', open);
-            more.textContent = open ? '접기' : '전체 보기';
-            more.setAttribute('aria-expanded', String(open));
-            if (!open) { shelf.scrollLeft = 0; sec.scrollIntoView({ block: 'nearest' }); }
-            updateArrows(sec);
-        });
-        updateArrows(sec);
-    });
-}
-window.addEventListener('resize', () => document.querySelectorAll('.shelf-sec').forEach(updateArrows));
 
 function showLastUpdate() {
     const d = LAST_MODIFIED;
@@ -646,10 +643,8 @@ function applyFilters() {
         });
         sec.classList.toggle('is-hidden', visible === 0);
         if (visible) sec.classList.add('visible');
-        sec.querySelector('.shelf').classList.toggle('is-grid', filtering || sec.classList.contains('is-open'));
         sec.querySelector('.section__count-text').textContent = visible;
         shown += visible;
-        updateArrows(sec);
     });
     document.getElementById('emptyState').classList.toggle('show', shown === 0);
     document.getElementById('searchClear').classList.toggle('show', q.length > 0);
