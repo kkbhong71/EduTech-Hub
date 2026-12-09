@@ -154,7 +154,8 @@
         "Flask",
         "Render"
       ],
-      "status": "live"
+      "status": "live",
+      "noRecommend": true
     },
     {
       "id": "p018846",
@@ -511,7 +512,8 @@
         "GitHub Pages",
         "가이드"
       ],
-      "status": "live"
+      "status": "live",
+      "noRecommend": true
     },
     {
       "id": "p019574",

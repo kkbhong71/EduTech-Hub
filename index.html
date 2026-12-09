@@ -298,7 +298,6 @@
             .featured{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -1.5rem 1rem;padding:0.4rem 1.5rem 2rem;scroll-padding-inline:1.5rem;}
             .feat{box-shadow:0 14px 24px -18px hsl(var(--h) 70% 25%);}
             .featured::-webkit-scrollbar{display:none;}
-            .featured__label{grid-column:auto;grid-row:1;display:none;}
             .feat{scroll-snap-align:start;min-height:220px;}
             .shelf{grid-auto-columns:40%;margin:0 -1.5rem;padding:6px 1.5rem 10px;scroll-padding-inline:1.5rem;}
             .shelf.is-grid{grid-template-columns:repeat(2,1fr);margin:0;padding:6px 0 10px;}
@@ -336,6 +335,30 @@
         .acard__go .card__go-arrow{display:inline-block;transition:transform 0.25s;}
         .acard:hover .acard__go .card__go-arrow{transform:translateX(4px);}
         @media(max-width:600px){ .cards{grid-template-columns:1fr;} .cat-head h2{font-size:1.12rem;} }
+        /* ═══ Function icons + rotating featured ═══ */
+        .ico{display:block;}
+        .acard__icon .ico{width:24px;height:24px;}
+        .feat__icon .ico{width:32px;height:32px;}
+        .feat::after{display:none;}
+        .feat__mark{position:absolute;right:-26px;bottom:-38px;width:200px;height:200px;color:#fff;opacity:0.12;z-index:-1;pointer-events:none;transform:rotate(-12deg);}
+        .feat__mark .ico{width:100%;height:100%;stroke-width:1.5;}
+        .featured-wrap{margin-bottom:2.8rem;}
+        .featured-wrap .featured{margin-bottom:0;}
+        .featured__label{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.9rem;}
+        .feat-pause{margin-left:auto;display:inline-flex;align-items:center;gap:0.35rem;border:1px solid var(--border);background:var(--surface);color:var(--stone-700);border-radius:99px;padding:0.35rem 0.8rem 0.35rem 0.6rem;font-family:'Noto Sans KR',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;transition:var(--transition);}
+        .feat-pause:hover{border-color:var(--emerald-300);color:var(--emerald-800);}
+        .feat-pause:focus-visible{outline:3px solid var(--emerald-500);outline-offset:2px;}
+        .feat-pause .ico{width:15px;height:15px;}
+        .feat-progress{height:3px;border-radius:3px;background:var(--stone-200);overflow:hidden;margin-top:0.9rem;}
+        .feat-progress span{display:block;height:100%;width:0;background:var(--emerald-500);}
+        .feat-progress.run span{animation:featBar 7s linear forwards;}
+        .feat-progress.paused span{animation-play-state:paused;}
+        @keyframes featBar{to{width:100%;}}
+        .feat--out{opacity:0;transform:scale(0.97);transition:opacity 0.35s,transform 0.35s;}
+        .feat--in{animation:featIn 0.5s ease-out;}
+        @keyframes featIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+        @media(max-width:700px){ .featured-wrap .featured__label{display:flex;} .featured-wrap{margin-bottom:1.6rem;} .feat-progress{margin:0;} }
+        @media(prefers-reduced-motion:reduce){ .feat-pause,.feat-progress{display:none;} }
     </style>
 </head>
 <body>
@@ -531,6 +554,29 @@ async function loadData() {
 /* ═══════════════════════════════════════════
    RENDER SITE
    ═══════════════════════════════════════════ */
+/* 아이콘: Lucide (lucide.dev, ISC License) */
+const ICONS = {"message-circle-heart": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" /> <path d=\"M7.828 13.07A3 3 0 0 1 12 8.764a3 3 0 0 1 5.004 2.224 3 3 0 0 1-.832 2.083l-3.447 3.62a1 1 0 0 1-1.45-.001z\" />", "hand-coins": "<path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\" /> <path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /> <path d=\"m2 16 6 6\" /> <circle cx=\"16\" cy=\"9\" r=\"2.9\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "presentation": "<path d=\"M2 3h20\" /> <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" /> <path d=\"m7 21 5-5 5 5\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "calendar-clock": "<path d=\"M16 2v3\" /> <path d=\"M17 15.5v1.7l1 .625\" /> <path d=\"M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935\" /> <path d=\"M3 9h9.873\" /> <path d=\"M8 2v3\" /> <circle cx=\"17\" cy=\"17\" r=\"5\" />", "user-check": "<path d=\"m16 11 2 2 4-4\" /> <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "calendar-days": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" />", "book-open": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" /> <path d=\"M13 5v2\" /> <path d=\"M13 17v2\" /> <path d=\"M13 11v2\" />", "contact": "<path d=\"M16 2v2\" /> <path d=\"M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\" /> <path d=\"M8 2v2\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "trending-up": "<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" /> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\" /> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\" /> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\" />", "code-xml": "<path d=\"m18 16 4-4-4-4\" /> <path d=\"m6 8-4 4 4 4\" /> <path d=\"m14.5 4-5 16\" />", "mail": "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />", "landmark": "<path d=\"M10 18v-7\" /> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" /> <path d=\"M14 18v-7\" /> <path d=\"M18 18v-7\" /> <path d=\"M3 22h18\" /> <path d=\"M6 18v-7\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "languages": "<path d=\"m5 8 6 6\" /> <path d=\"m4 14 6-6 2-3\" /> <path d=\"M2 5h12\" /> <path d=\"M7 2h1\" /> <path d=\"m22 22-5-10-5 10\" /> <path d=\"M14 18h6\" />", "music": "<path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\" /> <circle cx=\"18\" cy=\"16\" r=\"3\" /> <circle cx=\"6\" cy=\"19\" r=\"3\" />", "clapperboard": "<path d=\"m12.296 3.464 3.02 3.956\" /> <path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z\" /> <path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /> <path d=\"m6.18 5.276 3.1 3.899\" />", "dices": "<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\" /> <path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\" /> <path d=\"M6 18h.01\" /> <path d=\"M10 14h.01\" /> <path d=\"M15 6h.01\" /> <path d=\"M18 9h.01\" />", "utensils": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" /> <path d=\"M7 2v20\" /> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\" />", "wind": "<path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\" /> <path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\" /> <path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\" />", "list-checks": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "chef-hat": "<path d=\"M10 11v5\" /> <path d=\"M14 11v5\" /> <path d=\"M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z\" /> <path d=\"M6 16h12\" />", "flower-2": "<path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\" /> <circle cx=\"12\" cy=\"8\" r=\"2\" /> <path d=\"M12 10v12\" /> <path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5\" /> <path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5\" />", "brain": "<path d=\"M12 18V5\" /> <path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\" /> <path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\" /> <path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\" /> <path d=\"M18 18a4 4 0 0 0 2-7.465\" /> <path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\" /> <path d=\"M6 18a4 4 0 0 1-2-7.465\" /> <path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\" />", "audio-lines": "<path d=\"M2 10v3\" /> <path d=\"M6 6v11\" /> <path d=\"M10 3v18\" /> <path d=\"M14 8v7\" /> <path d=\"M18 5v13\" /> <path d=\"M22 10v3\" />", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" /> <path d=\"M15 5.764v15\" /> <path d=\"M9 3.236v15\" />", "keyboard": "<path d=\"M10 8h.01\" /> <path d=\"M12 12h.01\" /> <path d=\"M14 8h.01\" /> <path d=\"M16 12h.01\" /> <path d=\"M18 8h.01\" /> <path d=\"M6 8h.01\" /> <path d=\"M7 16h10\" /> <path d=\"M8 12h.01\" /> <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />", "scroll-text": "<path d=\"M15 12h-5\" /> <path d=\"M15 8h-5\" /> <path d=\"M19 17V5a2 2 0 0 0-2-2H4\" /> <path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\" />", "notebook-pen": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" /> <path d=\"M2 6h4\" /> <path d=\"M2 10h4\" /> <path d=\"M2 14h4\" /> <path d=\"M2 18h4\" /> <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />", "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "store": "<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\" /> <path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\" /> <path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" />", "wand-sparkles": "<path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\" /> <path d=\"m14 7 3 3\" /> <path d=\"M5 6v4\" /> <path d=\"M19 14v4\" /> <path d=\"M10 2v2\" /> <path d=\"M7 8H3\" /> <path d=\"M21 16h-4\" /> <path d=\"M11 3H9\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "school": "<path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M18 4.933V21\" /> <path d=\"m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6\" /> <path d=\"m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11\" /> <path d=\"M6 4.933V21\" /> <circle cx=\"12\" cy=\"9\" r=\"2\" />", "book-marked": "<path d=\"M10 2v7.751a.25.25 0 0 0 .407.195l2.28-1.834a.5.5 0 0 1 .627 0l2.28 1.834A.25.25 0 0 0 16 9.751V2\" /> <path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\" />", "flask-conical": "<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\" /> <path d=\"M6.453 15h11.094\" /> <path d=\"M8.5 2h7\" />", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" />", "gamepad-2": "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\" /> <line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\" /> <line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\" /> <line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\" /> <path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "pause": "<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /> <rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" />", "play": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />"};
+
+const svgIcon = n => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || ICONS['sparkles']) + '</svg>';
+const ICON_RULES = [
+    [/고민|상담/, 'message-circle-heart'], [/동료장학|참관/, 'presentation'], [/장학금/, 'hand-coins'], [/동아리/, 'users'],
+    [/방과후/, 'calendar-clock'], [/1인\s*1역할|역할/, 'user-check'], [/시험|시간표/, 'calendar-days'], [/도서|Book/i, 'book-open'],
+    [/교환권|티켓/, 'ticket'], [/비상연락/, 'contact'], [/HWP|문서 키트/i, 'file-text'], [/급식/, 'utensils'], [/먼지|미세먼지/, 'wind'],
+    [/로또|Lotto/i, 'dices'], [/가내신|내신/, 'trending-up'], [/향상 계획/, 'target'], [/진단평가/, 'chart-column'],
+    [/프롬프트/, 'wand-sparkles'], [/배포 가이드|Flask/i, 'rocket'], [/Apps Script 웹앱 개발/, 'code-xml'], [/가정통신문/, 'mail'],
+    [/역사/, 'landmark'], [/연산|계산 연습/, 'calculator'], [/English|영어/i, 'languages'], [/CodePen/i, 'code-xml'],
+    [/뮤직비디오/, 'clapperboard'], [/감성플리|뮤직 프로덕션/, 'audio-lines'], [/Suno|음악/i, 'music'], [/할 일|To Do/i, 'list-checks'],
+    [/뭐 먹지|메뉴 추천/, 'chef-hat'], [/명상/, 'flower-2'], [/기억|치매/, 'brain'], [/지도/, 'map'], [/타자/, 'keyboard'],
+    [/한자/, 'scroll-text'], [/학습지/, 'notebook-pen'], [/Pace|플래너/i, 'footprints'], [/워크스페이스/, 'sparkles'],
+    [/계산대|키오스크/, 'store'], [/바이브 허브|브랜드/, 'star'], [/대시보드|분석/, 'chart-column']
+];
+const CAT_ICON = { school: 'school', data: 'chart-column', edu: 'book-marked', science: 'flask-conical', cat_mmvyhma3: 'wrench', cat_mn53qvw9: 'gamepad-2', cat_mo4gs9xy: 'star', cat_mo6i0nt7: 'wand-sparkles' };
+function iconFor(p) {
+    if (p.icon && ICONS[p.icon]) return p.icon;
+    for (const text of [p.name, p.desc || '']) for (const [re, n] of ICON_RULES) if (re.test(text)) return n;
+    return CAT_ICON[p.category] || 'graduation-cap';
+}
+
 const CAT_HUES = { school: 222, data: 188, edu: 32, science: 262, cat_mmvyhma3: 350, cat_mn53qvw9: 158, cat_mo4gs9xy: 205, cat_mo6i0nt7: 292 };
 function hashStr(t) { let h = 0; for (const ch of String(t)) h = (h * 31 + ch.codePointAt(0)) | 0; return Math.abs(h); }
 function hueFor(p) {
@@ -564,12 +610,18 @@ function renderSite(data) {
     const main = document.getElementById('mainContent');
     main.innerHTML = '';
 
-    // ⭐ 대표 앱
-    const feats = projects.filter(p => p.featured).sort((a, b) => (+a.featured || 99) - (+b.featured || 99));
-    if (feats.length) {
+    // ⭐ 추천 앱 (처음엔 대표 앱, 이후 7초마다 한 칸씩 무작위로 바뀜)
+    const picks = projects.filter(p => p.featured).sort((a, b) => (+a.featured || 99) - (+b.featured || 99)).slice(0, 4);
+    const pool = projects.filter(p => !p.noRecommend); // noRecommend: 추천 앱에 나오지 않음
+    const rest = pool.filter(p => !picks.includes(p)).sort(() => Math.random() - 0.5);
+    while (picks.length < 4 && rest.length) picks.push(rest.shift());
+    if (picks.length) {
         const f = document.createElement('section');
-        f.className = 'featured'; f.id = 'featured'; f.setAttribute('aria-label', '추천 앱');
-        f.innerHTML = '<div class="featured__label"><h2>추천 앱</h2><span>가장 많이 쓰는 대표 웹앱</span></div>' + feats.map(p => featHTML(p, catLabel[p.category])).join('');
+        f.className = 'featured-wrap'; f.id = 'featured'; f.setAttribute('aria-label', '추천 앱');
+        f.innerHTML = '<div class="featured__label"><h2>추천 앱</h2><span>7초마다 다른 앱을 소개해요</span>' +
+            '<button class="feat-pause" id="featPause" aria-pressed="false">' + svgIcon('pause') + '<span>멈춤</span></button></div>' +
+            '<div class="featured" id="featuredCards" aria-live="off">' + picks.map(p => featHTML(p, catLabel[p.category])).join('') + '</div>' +
+            '<div class="feat-progress" aria-hidden="true"><span></span></div>';
         main.appendChild(f);
     }
 
@@ -589,14 +641,66 @@ function renderSite(data) {
 
     showLastUpdate();
     setupScrollEffects();
+    setupFeatured(projects, catLabel);
     if (typeof applyFilters === 'function' && document.getElementById('searchInput')) applyFilters();
 }
 
 function featHTML(p, catName) {
-    const h = hueFor(p), g = glyphFor(p);
-    return '<a class="feat" style="--h:' + h + '" data-glyph="' + esc(g) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + ' 열기 (새 탭)">' +
-        '<div class="feat__top"><span class="feat__icon" aria-hidden="true">' + esc(g) + '</span><span class="feat__eyebrow">⭐ 추천 · ' + esc(catName || '') + '</span></div>' +
+    const ic = iconFor(p);
+    return '<a class="feat" style="--h:' + hueFor(p) + '" data-id="' + esc(p.id) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + ' 열기 (새 탭)">' +
+        '<span class="feat__mark" aria-hidden="true">' + svgIcon(ic) + '</span>' +
+        '<div class="feat__top"><span class="feat__icon" aria-hidden="true">' + svgIcon(ic) + '</span><span class="feat__eyebrow">⭐ 추천 · ' + esc(catName || '') + '</span></div>' +
         '<div><div class="feat__name">' + esc(p.name) + '</div><p class="feat__desc">' + esc(p.desc || '') + '</p><span class="feat__cta">열기 <span class="card__go-arrow" aria-hidden="true">→</span></span></div></a>';
+}
+
+let FEAT_TIMER = null, FEAT_PAUSED = false, FEAT_HOLD = false, FEAT_SLOT = 0;
+function setupFeatured(projects, catLabel) {
+    clearInterval(FEAT_TIMER);
+    const wrap = document.getElementById('featured');
+    if (!wrap) return;
+    const cardsBox = document.getElementById('featuredCards');
+    const bar = wrap.querySelector('.feat-progress');
+    const btn = document.getElementById('featPause');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return; // 움직임 줄이기를 켠 기기에서는 자동으로 바꾸지 않음
+    const restartBar = () => { bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); };
+    const syncBar = () => bar.classList.toggle('paused', FEAT_PAUSED || FEAT_HOLD);
+    const tick = () => {
+        if (FEAT_PAUSED || FEAT_HOLD || document.hidden || wrap.classList.contains('is-hidden')) return;
+        const cards = [...cardsBox.querySelectorAll('.feat')];
+        const shown = new Set(cards.map(c => c.dataset.id));
+        const pool = projects.filter(p => !p.noRecommend && !shown.has(p.id));
+        if (!pool.length || !cards.length) return;
+        const p = pool[Math.floor(Math.random() * pool.length)];
+        const old = cards[FEAT_SLOT % cards.length];
+        const tmp = document.createElement('div');
+        tmp.innerHTML = featHTML(p, catLabel[p.category]);
+        const nw = tmp.firstElementChild;
+        nw.classList.add('feat--in');
+        old.classList.add('feat--out');
+        setTimeout(() => { if (old.isConnected) old.replaceWith(nw); }, 350);
+        FEAT_SLOT = (FEAT_SLOT + 1) % cards.length;
+        restartBar();
+    };
+    FEAT_TIMER = setInterval(tick, 7000);
+    restartBar();
+    // 읽는 중에는 멈춤: 마우스를 올리거나, 키보드로 들어오거나, 화면을 만질 때
+    const hold = v => { FEAT_HOLD = v; syncBar(); };
+    if (!wrap.dataset.bound) {
+        wrap.dataset.bound = '1';
+        cardsBox.addEventListener('mouseenter', () => hold(true));
+        cardsBox.addEventListener('mouseleave', () => hold(false));
+        cardsBox.addEventListener('focusin', () => hold(true));
+        cardsBox.addEventListener('focusout', e => { if (!cardsBox.contains(e.relatedTarget)) hold(false); });
+        let touchT = null;
+        cardsBox.addEventListener('touchstart', () => { hold(true); clearTimeout(touchT); touchT = setTimeout(() => hold(false), 10000); }, { passive: true });
+        btn.addEventListener('click', () => {
+            FEAT_PAUSED = !FEAT_PAUSED;
+            btn.setAttribute('aria-pressed', String(FEAT_PAUSED));
+            btn.innerHTML = svgIcon(FEAT_PAUSED ? 'play' : 'pause') + '<span>' + (FEAT_PAUSED ? '다시 재생' : '멈춤') + '</span>';
+            syncBar();
+        });
+    }
 }
 
 function tileHTML(p) {
@@ -605,7 +709,7 @@ function tileHTML(p) {
     const shown = tags.slice(0, 4).map(t => '<span class="tag">' + esc(t) + '</span>').join('') + (tags.length > 4 ? '<span class="tag tag--more" title="' + esc(tags.slice(4).join(', ')) + '">+' + (tags.length - 4) + '</span>' : '');
     const badge = p.status === 'dev' ? '<span class="acard__badge">개발 중</span>' : (p.status === 'colab' ? '<span class="acard__badge acard__badge--colab">Colab</span>' : '');
     return '<a class="acard app" data-search="' + esc(searchText) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener" title="' + esc(p.desc || p.name) + '" aria-label="' + esc(p.name) + ' 열기 (새 탭)">' +
-        '<div class="acard__head"><span class="acard__icon" style="--ah:' + hueFor(p) + '" aria-hidden="true">' + esc(glyphFor(p)) + '</span><span class="acard__name">' + esc(p.name) + '</span>' + badge + '</div>' +
+        '<div class="acard__head"><span class="acard__icon" style="--ah:' + hueFor(p) + '" aria-hidden="true">' + svgIcon(iconFor(p)) + '</span><span class="acard__name">' + esc(p.name) + '</span>' + badge + '</div>' +
         '<p class="acard__desc">' + esc(p.desc || '') + '</p>' +
         (shown ? '<div class="acard__tags">' + shown + '</div>' : '') +
         '<div class="acard__foot"><span class="acard__go">' + (p.status === 'colab' ? 'Colab 열기' : '열기') + ' <span class="card__go-arrow" aria-hidden="true">→</span></span></div></a>';
