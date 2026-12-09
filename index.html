@@ -359,6 +359,23 @@
         @keyframes featIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
         @media(max-width:700px){ .featured-wrap .featured__label{display:flex;} .featured-wrap{margin-bottom:1.6rem;} .feat-progress{margin:0;} }
         @media(prefers-reduced-motion:reduce){ .feat-pause,.feat-progress{display:none;} }
+        /* ═══ Mobile polish ═══ */
+        .footer-admin{display:none;margin-top:0.8rem;border:1px solid var(--border);background:var(--surface);color:var(--stone-500);border-radius:99px;padding:0.35rem 0.9rem;font-family:'Noto Sans KR',sans-serif;font-size:0.78rem;cursor:pointer;}
+        .footer-admin:focus-visible{outline:3px solid var(--emerald-500);outline-offset:2px;}
+        @media(max-width:700px){
+            .feat{min-height:0;gap:0.7rem;padding:1.1rem 1.2rem 1.2rem;border-radius:20px;}
+            .feat__top{gap:0.7rem;}
+            .feat__icon{width:44px;height:44px;border-radius:13px;}
+            .feat__icon .ico{width:22px;height:22px;}
+            .feat__name{font-size:1.15rem;}
+            .feat__desc{font-size:0.85rem;line-height:1.55;}
+            .feat__cta{margin-top:0.65rem;padding:0.4rem 0.95rem;font-size:0.8rem;}
+            .feat__mark{width:140px;height:140px;right:-20px;bottom:-26px;}
+            .feat__eyebrow-pre{display:none;}
+            .admin-trigger{display:none;}
+            .footer-admin{display:inline-block;}
+            .footer{padding-bottom:2rem;}
+        }
     </style>
 </head>
 <body>
@@ -378,7 +395,7 @@
 </header>
 <div class="nav-wrap" id="navWrap"><div class="search" role="search"><div class="search__box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" class="search__input" id="searchInput" placeholder="앱 이름·기능으로 찾기 (예: 급식)" aria-label="프로젝트 검색" autocomplete="off"><button type="button" class="search__clear" id="searchClear" aria-label="검색어 지우기">✕</button></div></div><nav class="nav" id="navContainer" aria-label="카테고리"></nav></div>
 <p class="empty" id="emptyState" role="status">검색 결과가 없어요.<span class="empty__hint" style="display:block">다른 낱말로 찾거나 카테고리를 '전체'로 바꿔 보세요.</span></p><main class="main" id="mainContent"><div class="loading"><div class="loading__spinner"></div>프로젝트를 불러오는 중...</div></main>
-<footer class="footer"><div class="footer__brand" id="footerText"></div><p>GitHub: <a href="https://github.com/kkbhong71" target="_blank" rel="noopener">kkbhong71</a> · 마지막 업데이트: <span id="lastUpdate"></span></p></footer>
+<footer class="footer"><div class="footer__brand" id="footerText"></div><p>GitHub: <a href="https://github.com/kkbhong71" target="_blank" rel="noopener">kkbhong71</a> · 마지막 업데이트: <span id="lastUpdate"></span></p><button type="button" class="footer-admin" id="footerAdmin">⚙️ 관리자</button></footer>
 <button class="admin-trigger" id="adminTrigger" title="관리자 패널" aria-label="관리자 패널">⚙️</button>
 <div class="admin-overlay" id="adminOverlay"><div class="admin-panel"><div class="admin-panel__header"><div class="admin-panel__title">⚙️ 관리자 패널</div><button class="admin-panel__close" id="adminClose">✕</button></div><div class="admin-panel__body" id="adminBody"></div></div></div>
 <div class="toast" id="toast"></div>
@@ -649,7 +666,7 @@ function featHTML(p, catName) {
     const ic = iconFor(p);
     return '<a class="feat" style="--h:' + hueFor(p) + '" data-id="' + esc(p.id) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + ' 열기 (새 탭)">' +
         '<span class="feat__mark" aria-hidden="true">' + svgIcon(ic) + '</span>' +
-        '<div class="feat__top"><span class="feat__icon" aria-hidden="true">' + svgIcon(ic) + '</span><span class="feat__eyebrow">⭐ 추천 · ' + esc(catName || '') + '</span></div>' +
+        '<div class="feat__top"><span class="feat__icon" aria-hidden="true">' + svgIcon(ic) + '</span><span class="feat__eyebrow"><span class="feat__eyebrow-pre">⭐ 추천 · </span>' + esc(catName || '') + '</span></div>' +
         '<div><div class="feat__name">' + esc(p.name) + '</div><p class="feat__desc">' + esc(p.desc || '') + '</p><span class="feat__cta">열기 <span class="card__go-arrow" aria-hidden="true">→</span></span></div></a>';
 }
 
@@ -787,6 +804,7 @@ function setupScrollEffects() {
    ADMIN PANEL
    ═══════════════════════════════════════════ */
 function setupAdmin() {
+    document.getElementById('footerAdmin').addEventListener('click', () => document.getElementById('adminTrigger').click());
     const trigger = document.getElementById('adminTrigger');
     const overlay = document.getElementById('adminOverlay');
     const close = document.getElementById('adminClose');
